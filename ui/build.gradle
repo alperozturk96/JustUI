@@ -6,7 +6,11 @@
 
 plugins {
     id 'com.android.library'
+    id 'maven-publish'
 }
+
+group = 'com.github.alperozturk96'
+version = providers.environmentVariable('VERSION').getOrElse('0.1')
 
 base {
     archivesName = 'justui'
@@ -31,6 +35,41 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_26
         targetCompatibility = JavaVersion.VERSION_26
+    }
+
+    publishing {
+        singleVariant('release') {
+            withSourcesJar()
+        }
+    }
+}
+
+publishing {
+    publications {
+        release(MavenPublication) {
+            artifactId = rootProject.name
+            pom {
+                name = 'JustUI by Alper Öztürk'
+                description = 'Native Android UI components and layouts in Java.'
+                url = 'https://github.com/alperozturk96/JustUI'
+                licenses {
+                    license {
+                        name = 'JustUI Noncommercial Source-Sharing and No-AI License'
+                        url = "https://github.com/alperozturk96/JustUI/blob/${project.version}/LICENSE"
+                    }
+                }
+            }
+
+            afterEvaluate {
+                from components.release
+            }
+        }
+    }
+}
+
+tasks.withType(Jar).configureEach {
+    if (name == 'sourceReleaseJar') {
+        from(rootProject.file('LICENSE'), rootProject.file('NOTICE'))
     }
 }
 
