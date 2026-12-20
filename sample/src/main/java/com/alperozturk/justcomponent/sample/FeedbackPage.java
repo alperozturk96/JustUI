@@ -8,8 +8,6 @@ package com.alperozturk.justcomponent.sample;
 
 import android.app.Activity;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
 
 import com.alperozturk.justcomponent.button.ButtonStyle;
 import com.alperozturk.justcomponent.button.ExpressiveButton;
@@ -29,29 +27,30 @@ final class FeedbackPage extends GalleryPage {
 
     @Override
     void populate() {
-        LinearLayout loading = section(R.string.loading);
-        LinearLayout row = Views.row(activity);
-        ExpressiveLoadingIndicator spinner = new ExpressiveLoadingIndicator(activity);
+        final var loading = section(R.string.loading).spacing(16);
+        final var row = loading.horizontal().spacing(20);
+        final var spinner = new ExpressiveLoadingIndicator(activity);
         spinner.setContentDescription(activity.getText(R.string.loading));
-        row.addView(spinner, Views.dp(activity, Views.TOUCH), Views.dp(activity, Views.TOUCH));
-        Views.weighted(row, new ExpressiveProgress(activity), 20);
-        Views.add(loading, row, 0);
-        ExpressiveButton reload = new ExpressiveButton(activity, activity.getText(R.string.refresh), ButtonStyle.TONAL);
+        row.add(spinner).frame(Views.TOUCH, Views.TOUCH);
+        row.add(new ExpressiveProgress(activity)).fillWidth();
+
+        final var reload = new ExpressiveButton(activity, activity.getText(R.string.refresh), ButtonStyle.TONAL);
         Views.icons(reload, R.drawable.ic_refresh, 0);
-        reload.setOnClickListener(_ -> refresh.performClick());
-        Views.add(loading, reload, 16);
-        LinearLayout progress = section(R.string.progress);
-        ExpressiveProgress wave = new ExpressiveProgress(activity);
-        Views.add(progress, wave, 0);
+        loading.add(reload).onClick(() -> refresh.performClick());
+
+        final var progress = section(R.string.progress);
+        final var wave = new ExpressiveProgress(activity);
+        progress.add(wave).marginBottom(12);
         slider(progress, R.string.progress, fraction -> wave.setProgress((float) fraction));
-        EmptyState empty = new EmptyState(activity, R.drawable.ic_bookmark, activity.getText(R.string.empty_title),
+
+        final var empty = new EmptyState(activity, R.drawable.ic_bookmark, activity.getText(R.string.empty_title),
                 activity.getText(R.string.empty_message));
 
-        Views.add(section(R.string.empty), empty, 0);
+        section(R.string.empty).add(empty);
     }
 
     @Override
-    View wrap(ScrollView scroll) {
+    View wrap(View scroll) {
         refresh = new ExpressiveRefreshLayout(activity, scroll, () ->
                 scroll.postDelayed(() -> {
                     refresh.setRefreshing(false);

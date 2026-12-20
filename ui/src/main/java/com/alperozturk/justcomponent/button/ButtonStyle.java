@@ -9,6 +9,7 @@ package com.alperozturk.justcomponent.button;
 import android.R.color;
 import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.view.View;
@@ -38,6 +39,7 @@ public enum ButtonStyle {
     }
 
     static final class Surface {
+        private static final int OPAQUE = 255;
         private final View view;
         private final ButtonStyle style;
         private final GradientDrawable background;
@@ -69,10 +71,12 @@ public enum ButtonStyle {
             ButtonStyle active = view.isSelected() ? FILLED : style;
             background.setColor(context.getColor(active.fill));
             background.setStroke(active == OUTLINED ? dp(context, 1) : 0, context.getColor(R.color.jc_outline));
-            view.setAlpha(view.isEnabled() ? 1f : Views.DISABLED_ALPHA);
+            float opacity = view.isEnabled() ? 1f : Views.DISABLED_ALPHA;
+            background.setAlpha(Math.round(OPAQUE * opacity));
             animate(view.isPressed() ? dp(context, 10) : radius);
+            int ink = context.getColor(active.ink);
 
-            return context.getColor(active.ink);
+            return Color.argb(Math.round(Color.alpha(ink) * opacity), Color.red(ink), Color.green(ink), Color.blue(ink));
         }
 
         private void animate(int target) {

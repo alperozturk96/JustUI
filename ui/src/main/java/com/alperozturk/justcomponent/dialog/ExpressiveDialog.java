@@ -15,23 +15,22 @@ import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
 
 import com.alperozturk.justcomponent.R;
 import com.alperozturk.justcomponent.button.ButtonStyle;
 import com.alperozturk.justcomponent.button.ExpressiveButton;
 import com.alperozturk.justcomponent.button.ExpressiveIconButton;
+import com.alperozturk.justcomponent.layout.LinearStack;
+import com.alperozturk.justcomponent.layout.UI;
 import com.alperozturk.justcomponent.layout.Views;
 
-import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
 import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 import static com.alperozturk.justcomponent.layout.Views.dp;
 
 public class ExpressiveDialog extends Dialog implements View.OnAttachStateChangeListener {
     private static final int MAX_WIDTH = 560;
     private static final int DIALOG_MARGIN = 24;
-    private final LinearLayout body;
+    private final LinearStack body;
     private final View host;
 
     public ExpressiveDialog(Activity activity, CharSequence title) {
@@ -44,11 +43,8 @@ public class ExpressiveDialog extends Dialog implements View.OnAttachStateChange
         host = activity.getWindow().getDecorView();
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         setCanceledOnTouchOutside(true);
-        body = Views.column(activity);
-        Views.pad(body, Views.LARGE, sheet ? 12 : Views.LARGE);
-        ScrollView scroll = new ScrollView(activity);
-        scroll.addView(body, MATCH_PARENT, WRAP_CONTENT);
-        scroll.setVerticalScrollBarEnabled(false);
+        body = new UI(activity).vertical().padding(Views.LARGE, sheet ? 12 : Views.LARGE);
+        final var scroll = body.scrollable();
         GradientDrawable surface = Views.shape(activity, R.color.jc_surface, 28);
         if (sheet) {
             float radius = dp(activity, 32);
@@ -74,43 +70,36 @@ public class ExpressiveDialog extends Dialog implements View.OnAttachStateChange
     }
 
     private void addHeader(Context context, CharSequence title, boolean sheet) {
-        LinearLayout row = Views.row(context);
-        Views.weighted(row, Views.heading(context, title, 24), 0);
-        if (sheet) {
-            ExpressiveIconButton close = new ExpressiveIconButton(context, R.drawable.jc_close,
-                    context.getText(android.R.string.cancel), ButtonStyle.TEXT);
-            close.setOnClickListener(view -> cancel());
-            row.addView(close);
-        }
+        final var row = body.horizontal();
+        row.add(Views.heading(context, title, 24)).fillWidth();
+        if (!sheet) return;
+        final var close = new ExpressiveIconButton(context, R.drawable.jc_close,
+                context.getText(android.R.string.cancel), ButtonStyle.TEXT);
 
-        Views.add(body, row, 0);
+        row.add(close).onClick(this::cancel);
     }
 
     final void addGrip(View grip) {
-        body.addView(grip, 0, new LinearLayout.LayoutParams(MATCH_PARENT, dp(grip.getContext(), 24)));
+        body.prepend(grip).height(24);
     }
 
     public void addContent(View content) {
-        Views.add(body, content, Views.MEDIUM);
+        body.add(content).fillWidth().marginTop(Views.MEDIUM);
     }
 
     public void addActions(CharSequence negative, CharSequence positive, Runnable accept) {
         Context context = body.getContext();
-        LinearLayout row = Views.row(context);
-        row.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+        final var row = body.horizontal().marginTop(Views.MEDIUM).spacing(8).equalWidths();
         if (negative != null) {
-            ExpressiveButton cancel = new ExpressiveButton(context, negative, ButtonStyle.TEXT);
-            cancel.setOnClickListener(view -> cancel());
-            Views.weighted(row, cancel, 0);
+            final var cancel = new ExpressiveButton(context, negative, ButtonStyle.TEXT);
+            row.add(cancel).onClick(this::cancel);
         }
-        ExpressiveButton confirm = new ExpressiveButton(context, positive, ButtonStyle.FILLED);
-        confirm.setOnClickListener(view -> {
+        final var confirm = new ExpressiveButton(context, positive, ButtonStyle.FILLED);
+
+        row.add(confirm).onClick(() -> {
             dismiss();
             if (accept != null) accept.run();
         });
-        Views.weighted(row, confirm, negative == null ? 0 : 8);
-
-        addContent(row);
     }
 
     public static ExpressiveDialog confirm(Activity activity, CharSequence title, CharSequence message,

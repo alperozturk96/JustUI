@@ -7,19 +7,17 @@
 package com.alperozturk.justcomponent.sample;
 
 import android.app.Activity;
-import android.view.Gravity;
-import android.widget.LinearLayout;
 
 import com.alperozturk.justcomponent.button.ButtonStyle;
 import com.alperozturk.justcomponent.button.ExpressiveButton;
 import com.alperozturk.justcomponent.button.ExpressiveIconButton;
 import com.alperozturk.justcomponent.input.ExpressiveSwitch;
+import com.alperozturk.justcomponent.layout.LinearStack;
 import com.alperozturk.justcomponent.layout.Views;
-
-import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 
 final class ControlsPage extends GalleryPage {
     private static final int TICK_INTERVALS = 10;
+    private static final int BUTTON_GAP = 10;
 
     ControlsPage(Activity activity) {
         super(activity);
@@ -27,60 +25,65 @@ final class ControlsPage extends GalleryPage {
 
     @Override
     void populate() {
-        LinearLayout buttons = section(R.string.buttons);
-        ExpressiveButton filled = button(R.string.filled, ButtonStyle.FILLED);
+        buttons();
+        icons();
+
+        selection();
+    }
+
+    private void buttons() {
+        final var card = section(R.string.buttons).spacing(BUTTON_GAP);
+        final var filled = button(R.string.filled, ButtonStyle.FILLED);
         Views.icons(filled, R.drawable.ic_check, 0);
-        pair(buttons, filled, button(R.string.tonal, ButtonStyle.TONAL));
-        pair(buttons, button(R.string.outlined, ButtonStyle.OUTLINED), button(R.string.text, ButtonStyle.TEXT));
-        ExpressiveButton disabled = button(R.string.disabled, ButtonStyle.TONAL);
-        disabled.setEnabled(false);
-        pair(buttons, button(R.string.elevated, ButtonStyle.ELEVATED), disabled);
+        final var primary = card.horizontal().spacing(BUTTON_GAP).equalWidths();
+        primary.add(filled);
+        primary.add(button(R.string.tonal, ButtonStyle.TONAL));
 
-        LinearLayout icons = section(R.string.icons);
-        icons.setOrientation(LinearLayout.HORIZONTAL);
-        icons.setGravity(Gravity.CENTER_VERTICAL);
-        icon(icons, R.drawable.ic_heart, R.string.favorite, ButtonStyle.TONAL, true);
-        icon(icons, R.drawable.ic_bookmark, R.string.save, ButtonStyle.OUTLINED, true);
-        icon(icons, R.drawable.ic_search, R.string.search, ButtonStyle.TEXT, false);
-        icon(icons, R.drawable.ic_add, R.string.add, ButtonStyle.FLOATING, false);
+        final var secondary = card.horizontal().spacing(BUTTON_GAP).equalWidths();
+        secondary.add(button(R.string.outlined, ButtonStyle.OUTLINED));
+        secondary.add(button(R.string.text, ButtonStyle.TEXT));
 
-        LinearLayout selection = section(R.string.selection);
-        ExpressiveSwitch enabled = new ExpressiveSwitch(activity);
-        enabled.setText(R.string.ticks);
-        enabled.setChecked(true);
-        Views.add(selection, enabled, 0);
+        final var states = card.horizontal().spacing(BUTTON_GAP).equalWidths();
+        states.add(button(R.string.elevated, ButtonStyle.ELEVATED));
 
-        var slider = slider(selection, R.string.intensity, null);
-        slider.setIntervals(TICK_INTERVALS);
-
-        enabled.setOnCheckedChangeListener((_, checked) -> slider.setIntervals(checked ? TICK_INTERVALS : 0));
+        states.add(button(R.string.disabled, ButtonStyle.TONAL)).enabled(false);
     }
 
     private ExpressiveButton button(int label, ButtonStyle style) {
-        ExpressiveButton button = new ExpressiveButton(activity, activity.getText(label), style);
+        final var button = new ExpressiveButton(activity, activity.getText(label), style);
         button.setOnClickListener(_ -> toast(activity.getString(R.string.pressed, button.getText())));
 
         return button;
     }
 
-    private void pair(LinearLayout card, ExpressiveButton first, ExpressiveButton second) {
-        LinearLayout row = Views.row(activity);
-        Views.weighted(row, first, 0);
-        Views.weighted(row, second, 10);
+    private void icons() {
+        final var row = section(R.string.icons).horizontal().equalWidths();
+        icon(row, R.drawable.ic_heart, R.string.favorite, ButtonStyle.TONAL, true);
+        icon(row, R.drawable.ic_bookmark, R.string.save, ButtonStyle.OUTLINED, true);
+        icon(row, R.drawable.ic_search, R.string.search, ButtonStyle.TEXT, false);
 
-        Views.add(card, row, card.getChildCount() == 0 ? 0 : 10);
+        icon(row, R.drawable.ic_add, R.string.add, ButtonStyle.FLOATING, false);
     }
 
-    private void icon(LinearLayout row, int image, int description, ButtonStyle style, boolean toggle) {
-        ExpressiveIconButton button = new ExpressiveIconButton(activity, image, activity.getText(description), style);
-        button.setOnClickListener(view -> {
+    private void icon(LinearStack row, int image, int description, ButtonStyle style, boolean toggle) {
+        final var button = new ExpressiveIconButton(activity, image, activity.getText(description), style);
+
+        row.stack().add(button).center().onClick(view -> {
             if (toggle) view.setSelected(!view.isSelected());
             else toast(activity.getString(R.string.pressed, view.getContentDescription()));
         });
-        LinearLayout cell = Views.row(activity);
-        cell.setGravity(Gravity.CENTER);
-        cell.addView(button, new LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT));
+    }
 
-        Views.weighted(row, cell, 0);
+    private void selection() {
+        final var card = section(R.string.selection);
+        final var enabled = new ExpressiveSwitch(activity);
+        enabled.setText(R.string.ticks);
+        enabled.setChecked(true);
+        card.add(enabled).marginBottom(12);
+
+        final var slider = slider(card, R.string.intensity, null);
+        slider.setIntervals(TICK_INTERVALS);
+
+        enabled.setOnCheckedChangeListener((_, checked) -> slider.setIntervals(checked ? TICK_INTERVALS : 0));
     }
 }

@@ -7,27 +7,19 @@
 package com.alperozturk.justcomponent.layout;
 
 import android.content.Context;
-import android.view.Gravity;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 
-public final class TopAppBar extends LinearLayout {
+public final class TopAppBar extends LinearStack {
     public TopAppBar(Context context) {
-        super(context);
-        setGravity(Gravity.CENTER_VERTICAL);
-        setMinimumHeight(Views.dp(context, 64));
+        super(context, HORIZONTAL);
 
-        Views.pad(this, 12, 4);
+        minHeight(64).padding(12, 4);
     }
 
     public TopAppBar(Context context, View leading, CharSequence title) {
         this(context);
-        if (leading != null) {
-            addView(leading, new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
-        }
-        TextView heading = Views.heading(context, title, 21);
+        if (leading != null) add(leading);
 
-        Views.weighted(this, heading, 8);
+        add(Views.heading(context, title, 21)).fillWidth().marginStart(8);
     }
 }

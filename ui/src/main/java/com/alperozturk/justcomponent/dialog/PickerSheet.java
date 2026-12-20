@@ -10,20 +10,17 @@ import android.app.Activity;
 import android.content.Context;
 import android.text.format.DateFormat;
 import android.view.ContextThemeWrapper;
-import android.view.Gravity;
 import android.view.View;
 import android.widget.DatePicker;
-import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.TimePicker;
 
 import com.alperozturk.justcomponent.R;
+import com.alperozturk.justcomponent.layout.UI;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.function.Consumer;
-
-import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 
 public final class PickerSheet {
     public enum Style { STANDARD, WHEELS }
@@ -72,8 +69,8 @@ public final class PickerSheet {
         HorizontalScrollView viewport = new HorizontalScrollView(activity);
         viewport.setFillViewport(true);
         viewport.setHorizontalScrollBarEnabled(false);
-        FrameLayout center = new FrameLayout(activity);
-        center.addView(picker, new FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.CENTER));
+        final var center = new UI(activity).stack();
+        center.add(picker).center();
         viewport.addView(center);
         sheet.addContent(viewport);
         boolean wheels = style == Style.WHEELS;

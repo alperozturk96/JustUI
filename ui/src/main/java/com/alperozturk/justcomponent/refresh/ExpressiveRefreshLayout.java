@@ -13,15 +13,15 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
 
 import com.alperozturk.justcomponent.R;
+import com.alperozturk.justcomponent.layout.OverlayStack;
 import com.alperozturk.justcomponent.layout.Views;
 import com.alperozturk.justcomponent.progress.ExpressiveLoadingIndicator;
 
 import static com.alperozturk.justcomponent.layout.Views.dp;
 
-public final class ExpressiveRefreshLayout extends FrameLayout {
+public final class ExpressiveRefreshLayout extends OverlayStack {
     private final ExpressiveLoadingIndicator spinner;
     private final int slop;
     private final int threshold;
@@ -38,14 +38,16 @@ public final class ExpressiveRefreshLayout extends FrameLayout {
         threshold = dp(context, 88);
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
         spinner = new ExpressiveLoadingIndicator(context);
-        spinner.setBackground(Views.shape(context, R.color.jc_surface, Views.PILL));
         spinner.setElevation(dp(context, 4));
         spinner.setContentDescription(context.getText(R.string.jc_refreshing));
-        spinner.setVisibility(GONE);
-        Views.pad(spinner, 8, 8);
-        int size = dp(context, Views.TOUCH);
 
-        addView(spinner, new LayoutParams(size, size, Gravity.TOP | Gravity.CENTER_HORIZONTAL));
+        add(spinner)
+                .frame(Views.TOUCH, Views.TOUCH)
+                .align(Gravity.TOP | Gravity.CENTER_HORIZONTAL)
+                .background(R.color.jc_surface)
+                .cornerRadius(Views.PILL)
+                .padding(8)
+                .visible(false);
     }
 
     public ExpressiveRefreshLayout(Context context, View content, Runnable refresh) {
@@ -59,7 +61,7 @@ public final class ExpressiveRefreshLayout extends FrameLayout {
         target = content;
         this.refresh = refresh;
 
-        addView(content, 0, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
+        prepend(content).fillSize();
     }
 
     public boolean isRefreshing() {

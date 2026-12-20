@@ -7,11 +7,10 @@
 package com.alperozturk.justcomponent.dialog;
 
 import android.app.Activity;
-import android.widget.LinearLayout;
 
 import com.alperozturk.justcomponent.button.ButtonStyle;
 import com.alperozturk.justcomponent.button.ExpressiveButton;
-import com.alperozturk.justcomponent.layout.Views;
+import com.alperozturk.justcomponent.layout.UI;
 
 import java.util.List;
 import java.util.function.IntConsumer;
@@ -22,16 +21,15 @@ public final class ChoiceSheet {
     public static BottomSheet show(Activity activity, CharSequence title, List<? extends CharSequence> labels,
                                    int selected, IntConsumer choose) {
         BottomSheet sheet = new BottomSheet(activity, title);
-        LinearLayout options = Views.column(activity);
+        final var options = new UI(activity).vertical().spacing(6);
         for (int i = 0; i < labels.size(); i++) {
             int index = i;
             ExpressiveButton row = new ExpressiveButton(activity, labels.get(i), ButtonStyle.ROW);
             row.setSelected(i == selected);
-            row.setOnClickListener(_ -> {
+            options.add(row).onClick(() -> {
                 sheet.dismiss();
                 choose.accept(index);
             });
-            Views.add(options, row, i == 0 ? 0 : 6);
         }
         sheet.addContent(options);
         sheet.show();

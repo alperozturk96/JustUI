@@ -12,17 +12,15 @@ import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.alperozturk.justcomponent.R;
+import com.alperozturk.justcomponent.layout.LinearStack;
 import com.alperozturk.justcomponent.layout.Views;
 
 import java.util.function.IntConsumer;
 
-import static com.alperozturk.justcomponent.layout.Views.dp;
-
-public final class ExpressiveNavigation extends LinearLayout {
+public final class ExpressiveNavigation extends LinearStack {
     public enum Style { BAR, TABS }
 
     private final Style style;
@@ -34,20 +32,18 @@ public final class ExpressiveNavigation extends LinearLayout {
     }
 
     public ExpressiveNavigation(Context context, Style style) {
-        super(context);
+        super(context, HORIZONTAL);
         this.style = style;
         boolean tabs = style == Style.TABS;
-        setGravity(Gravity.CENTER_VERTICAL);
         setBackground(Views.shape(context, R.color.jc_container, tabs ? Views.PILL : 0));
 
-        Views.pad(this, tabs ? 4 : 8, 4);
+        equalWidths().padding(tabs ? 4 : 8, 4);
     }
 
     public void addItem(int icon, CharSequence label) {
         Item item = new Item(getContext(), icon, label);
         int index = getChildCount();
-        item.setOnClickListener(_ -> select(index));
-        Views.weighted(this, item, 0);
+        add(item).onClick(() -> select(index));
 
         if (selected == -1) {
             selected = index;
@@ -73,34 +69,30 @@ public final class ExpressiveNavigation extends LinearLayout {
         if (listener != null) listener.accept(index);
     }
 
-    private final class Item extends LinearLayout {
+    private final class Item extends LinearStack {
         private final View indicator;
         private final ImageView icon;
         private final TextView label;
 
         Item(Context context, int image, CharSequence title) {
             super(context);
-            setOrientation(VERTICAL);
-            setGravity(Gravity.CENTER);
+            center();
             setFocusable(true);
             setContentDescription(title);
-            setMinimumHeight(dp(context, Views.TOUCH));
+            minHeight(Views.TOUCH);
             boolean bar = style == Style.BAR;
             label = Views.text(context, title, bar ? 12 : 14, R.color.jc_muted, true);
             label.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
             label.setGravity(Gravity.CENTER);
             icon = new ImageView(context);
             if (bar) {
-                Views.pad(this, 0, 6);
+                padding(0, 6).spacing(4);
                 icon.setImageResource(image);
-                Views.pad(icon, 0, 4);
-                addView(icon, dp(context, 64), dp(context, 32));
-                Views.add(this, label, 4);
+                add(icon).frame(64, 32).padding(0, 4);
+                add(label);
                 indicator = icon;
             } else {
-                Views.pad(label, 6, 8);
-                label.setMinHeight(dp(context, 40));
-                Views.add(this, label, 0);
+                add(label).padding(6, 8).minHeight(40);
                 indicator = label;
             }
             setForeground(Views.ripple(context, null));

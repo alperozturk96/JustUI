@@ -8,13 +8,12 @@ package com.alperozturk.justcomponent.dialog;
 
 import android.app.Activity;
 import android.content.Context;
-import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
-import android.widget.FrameLayout;
 
 import com.alperozturk.justcomponent.R;
+import com.alperozturk.justcomponent.layout.OverlayStack;
 import com.alperozturk.justcomponent.layout.Views;
 
 import static com.alperozturk.justcomponent.layout.Views.dp;
@@ -42,7 +41,7 @@ public final class BottomSheet extends ExpressiveDialog {
         if (cancelable) super.cancel();
     }
 
-    private final class Grip extends FrameLayout {
+    private final class Grip extends OverlayStack {
         private final int slop;
         private float startY;
 
@@ -51,10 +50,12 @@ public final class BottomSheet extends ExpressiveDialog {
             slop = ViewConfiguration.get(context).getScaledTouchSlop();
             setContentDescription(context.getText(android.R.string.cancel));
             setClickable(true);
-            View handle = new View(context);
-            handle.setBackground(Views.shape(context, R.color.jc_outline, Views.PILL));
 
-            addView(handle, new LayoutParams(dp(context, 36), dp(context, 4), Gravity.CENTER));
+            add(new View(context))
+                    .frame(36, 4)
+                    .center()
+                    .background(R.color.jc_outline)
+                    .cornerRadius(Views.PILL);
         }
 
         @Override

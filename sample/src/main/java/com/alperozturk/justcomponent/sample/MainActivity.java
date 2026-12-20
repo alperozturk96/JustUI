@@ -11,27 +11,21 @@ import android.content.Context;
 import android.content.res.Configuration;
 import android.graphics.Insets;
 import android.os.Bundle;
-import android.view.Gravity;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
 
 import com.alperozturk.justcomponent.button.ButtonStyle;
 import com.alperozturk.justcomponent.button.ExpressiveIconButton;
 import com.alperozturk.justcomponent.image.FixedSizeImageView;
+import com.alperozturk.justcomponent.layout.OverlayStack;
 import com.alperozturk.justcomponent.layout.TopAppBar;
-import com.alperozturk.justcomponent.layout.Views;
+import com.alperozturk.justcomponent.layout.UI;
 import com.alperozturk.justcomponent.navigation.ExpressiveNavigation;
 
-import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
-import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
-import static com.alperozturk.justcomponent.R.color;
-import static com.alperozturk.justcomponent.layout.Views.dp;
-
 import java.util.Objects;
+
+import static com.alperozturk.justcomponent.R.color;
 
 public final class MainActivity extends Activity {
     private static final String THEME = "theme";
@@ -41,7 +35,7 @@ public final class MainActivity extends Activity {
     private static final int[] TITLES = {R.string.controls, R.string.fields, R.string.feedback, R.string.dialogs};
     private static final int[] ICONS = {R.drawable.ic_controls, R.drawable.ic_fields,
             R.drawable.ic_feedback, R.drawable.ic_dialogs};
-    private final FrameLayout[] pages = new FrameLayout[TITLES.length];
+    private final OverlayStack[] pages = new OverlayStack[TITLES.length];
     private ExpressiveNavigation navigation;
 
     @Override
@@ -60,20 +54,17 @@ public final class MainActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         boolean dark = getResources().getConfiguration().isNightModeActive();
-        LinearLayout root = Views.column(this);
-        root.setBackgroundColor(getColor(color.jc_background));
-        root.setGravity(Gravity.CENTER_HORIZONTAL);
-        int width = Math.min(dp(this, MAX_WIDTH), getResources().getDisplayMetrics().widthPixels);
-        root.addView(toolbar(dark), width, WRAP_CONTENT);
-        FrameLayout content = new FrameLayout(this);
-        root.addView(content, new LinearLayout.LayoutParams(width, 0, 1));
+        final var ui = new UI(this);
+        final var root = ui.vertical().background(color.jc_background).centerHorizontally();
+        int width = Math.min(MAX_WIDTH, getResources().getConfiguration().screenWidthDp);
+        root.add(toolbar(dark)).width(width);
+        final var content = root.stack().width(width).fillHeight();
         navigation = new ExpressiveNavigation(this);
         for (int i = 0; i < TITLES.length; i++) {
             navigation.addItem(ICONS[i], getText(TITLES[i]));
-            pages[i] = new FrameLayout(this);
-            content.addView(pages[i]);
+            pages[i] = content.stack().fillSize();
         }
-        root.addView(navigation, width, WRAP_CONTENT);
+        root.add(navigation).width(width);
         setContentView(root);
         navigation.select(state == null ? 0 : state.getInt(PAGE));
         show(navigation.getSelectedIndex());
@@ -88,15 +79,13 @@ public final class MainActivity extends Activity {
         TopAppBar toolbar = new TopAppBar(this, brand, getText(R.string.app_name));
         ExpressiveIconButton credits = new ExpressiveIconButton(this, R.drawable.ic_info,
                 getText(R.string.credits), ButtonStyle.TEXT);
-        credits.setOnClickListener(_ -> CreditsSheet.show(this));
-        toolbar.addView(credits);
+        toolbar.add(credits).onClick(() -> CreditsSheet.show(this));
         ExpressiveIconButton theme = new ExpressiveIconButton(this, dark ? R.drawable.ic_sun : R.drawable.ic_moon,
                 getText(dark ? R.string.light : R.string.dark), ButtonStyle.ROW);
-        theme.setOnClickListener(_ -> {
+        toolbar.add(theme).onClick(() -> {
             getSharedPreferences(THEME, MODE_PRIVATE).edit().putBoolean(DARK, !dark).apply();
             recreate();
         });
-        toolbar.addView(theme);
 
         return toolbar;
     }
@@ -108,7 +97,7 @@ public final class MainActivity extends Activity {
             focus.clearFocus();
         }
         for (int i = 0; i < pages.length; i++) {
-            pages[i].setVisibility(i == index ? View.VISIBLE : View.GONE);
+            pages[i].visible(i == index);
         }
         if (pages[index].getChildCount() != 0) return;
         GalleryPage page = switch (index) {
@@ -118,11 +107,8 @@ public final class MainActivity extends Activity {
             case 3 -> new DialogsPage(this);
             default -> throw new IllegalArgumentException();
         };
-        ScrollView scroll = new ScrollView(this);
-        scroll.setVerticalScrollBarEnabled(false);
-        scroll.addView(page.build(TITLES[index]), MATCH_PARENT, WRAP_CONTENT);
 
-        pages[index].addView(page.wrap(scroll));
+        pages[index].add(page.build(TITLES[index])).fillSize();
     }
 
     private void applyInsets(View root, boolean dark) {
