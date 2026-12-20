@@ -1,0 +1,129 @@
+JustComponent Noncommercial Source-Sharing and No-AI License
+Version 1.0, 20 December 2026
+SPDX-License-Identifier: LicenseRef-JustComponent-NC-ShareAlike-NoAI-1.0
+
+Copyright © 2026 Alper Öztürk. All rights reserved except as granted here.
+
+1. Scope and permission
+
+Alper Öztürk is the original licensor of JustComponent. This license covers
+the JustComponent library, sample app, original resources and project files,
+in source and compiled form, to the extent the licensor holds the relevant
+rights. It also covers contributions made under this license. Each contributor
+retains the rights in their own contributions.
+
+Anyone may read, use, copy, build, modify, fork and redistribute JustComponent
+and incorporate it into applications, worldwide and without a license fee,
+subject to all the conditions below. These conditions apply to complete and
+partial copies, ports, translations and modified versions.
+
+A "covered work" is JustComponent, a fork or adaptation, or an application,
+library or service that incorporates or links to JustComponent or an adaptation.
+Independent programs merely stored or distributed alongside it are excluded.
+Third-party tools, the Gradle wrapper, Android platform components and other
+independently licensed material retain their own licenses. This license grants
+no rights over them.
+
+2. No commercial use or monetization
+
+You may use covered works only for noncommercial purposes. You may not earn
+money or obtain commercial advantage, directly or indirectly, from a covered
+work. This includes selling or renting it, using it in a business or paid
+client project, or offering paid downloads, subscriptions, in-app purchases,
+advertising, affiliate links, paid support, consulting, donations, tips,
+sponsorships or other compensation tied to it. This applies even when the
+library or application itself is offered free of charge or revenue only covers
+costs. Rebranding, bundling or distributing through another party does not
+remove this restriction.
+
+3. Public source and same terms
+
+If you share a covered work with another person, distribute a binary, publish
+a fork or make a covered work available as a hosted service, you must also
+make the complete corresponding source of that version publicly available
+under this license. This includes the application that uses the library.
+Personal use and private modifications kept to yourself do not trigger this
+publication requirement.
+
+Publish the source no later than first sharing or deployment. Anyone must
+be able to download it free of charge without registration. Provide a direct
+source location with each distribution and in the credits of each application
+or hosted service. Keep that version available throughout distribution or
+deployment and for at least three years after you last distribute or operate
+that version.
+
+Corresponding source means the preferred editable form, including changes,
+resources, build files and instructions needed to build the distributed
+version. Exclude credentials, private signing keys, personal data and
+independent system tools. Identify separately licensed dependencies and how
+to obtain them. Preserve their notices and use only compatible dependencies.
+
+License your contributions and the rest of the covered work on these same
+terms. Keep this license and the NOTICE file intact. Retain the accompanying
+AI-exclusion and mining-reservation files in source distributions. Identify
+modified versions, who changed them, the dates and the nature of the changes.
+Do not add terms or technical restrictions that prevent recipients from
+exercising the rights granted here.
+
+4. Attribution
+
+Every source and binary distribution must include this entire license, the
+copyright notices and the following visible credit, with the original spelling:
+
+    JustComponent by Alper Öztürk
+
+Display the credit in the project's main description or distribution page and
+in an easily accessible About, Credits or Licenses view in each application or
+service with a user interface. Make the full license accessible there too.
+For works without a user interface, provide the credit and license with the
+distribution. A hidden file alone does not satisfy the visible credit requirement.
+Do not imply endorsement or sponsorship by Alper Öztürk.
+
+5. No artificial intelligence or machine learning use
+
+This license grants no permission to provide any covered work, in whole or
+in part, to an artificial intelligence (AI) system, machine learning system,
+large language model (LLM), automated coding agent or an operator collecting
+material for such systems. Do not authorize, enable or perform any of the
+following, locally or remotely, even for private, academic, noncommercial,
+temporary or zero-retention use:
+
+  a. AI-related crawling, scraping, extraction, ingestion, indexing,
+     reindexing, caching, embedding, vectorization, retrieval or dataset
+     creation, including retrieval-augmented generation.
+  b. Training, pretraining, fine-tuning, distillation, evaluation, benchmarking,
+     inference, model improvement or generation of synthetic training data.
+  c. AI-assisted reading, completion, search, analysis, review, explanation,
+     generation, translation, editing, refactoring, modification or reproduction
+     of the covered work, including through prompts, IDEs, APIs and agents.
+
+These restrictions include source, binaries, assets, excerpts, patches,
+screenshots and other representations of the covered work. Disable AI access
+before opening the work in AI-enabled tools. Do not remove or bypass exclusion
+settings to facilitate prohibited use. Public visibility grants no AI rights.
+Ordinary non-AI editing, local symbol indexing, compilation, linting, version
+control and hosting for permitted human access remain allowed.
+
+6. Limits, termination and separate permission
+
+This license does not restrict rights that applicable law grants independently
+and does not permit the parties to waive, including mandatory research
+exceptions. It covers only rights held by the respective rights holders.
+Any additional permission must be obtained separately in writing from the
+relevant rights holders. A public repository, an available download or a
+platform's technical ability to fork does not waive these conditions.
+
+Your permissions under this license end automatically upon breach. Stop all
+activities requiring those permissions. Reinstatement requires written consent
+from the relevant rights holders. Recipients who comply retain their own
+permissions. If a provision cannot be enforced, the remaining provisions
+continue to the extent permitted by law.
+
+7. Warranty and liability
+
+The work is provided as is, without warranties of any kind, including
+merchantability, fitness for a particular purpose and noninfringement. To
+the extent permitted by law, the rights holders and contributors accept no
+liability for loss or damage arising from use or distribution. Nothing in
+this license excludes liability that applicable law does not allow to be
+excluded.

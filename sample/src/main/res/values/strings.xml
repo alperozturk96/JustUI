@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name" translatable="false">JustComponent</string>
+    <string name="credits">Credits and license</string>
+    <string name="license_unavailable">Unable to open the license.</string>
     <string name="material">Material 3 Expressive</string>
     <string name="dark">Use dark theme</string>
     <string name="light">Use light theme</string>

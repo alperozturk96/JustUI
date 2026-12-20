@@ -1,0 +1,8 @@
+default_permissions = "justcomponent-deny"
+
+[permissions.justcomponent-deny.filesystem]
+":minimal" = "read"
+":workspace_roots" = "deny"
+
+[permissions.justcomponent-deny.network]
+enabled = false

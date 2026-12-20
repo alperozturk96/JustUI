@@ -23,3 +23,35 @@ android {
         targetCompatibility = JavaVersion.VERSION_26
     }
 }
+
+abstract class PackageNotices extends DefaultTask {
+    @InputFile
+    abstract RegularFileProperty getLicenseFile()
+
+    @InputFile
+    abstract RegularFileProperty getNoticeFile()
+
+    @OutputDirectory
+    abstract DirectoryProperty getAssetsDirectory()
+
+    @Inject
+    abstract FileSystemOperations getFiles()
+
+    @TaskAction
+    void generate() {
+        files.sync {
+            into assetsDirectory
+            from([licenseFile, noticeFile]) {
+                into 'justcomponent'
+            }
+        }
+    }
+}
+
+androidComponents.onVariants(androidComponents.selector().all()) { variant ->
+    def notices = tasks.register("package${variant.name.capitalize()}Notices", PackageNotices) {
+        licenseFile.set(rootProject.layout.projectDirectory.file('LICENSE'))
+        noticeFile.set(rootProject.layout.projectDirectory.file('NOTICE'))
+    }
+    variant.sources.assets.addGeneratedSourceDirectory(notices, { it.assetsDirectory })
+}

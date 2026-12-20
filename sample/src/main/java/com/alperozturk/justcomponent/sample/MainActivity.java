@@ -80,6 +80,10 @@ public final class MainActivity extends Activity {
         FixedSizeImageView brand = new FixedSizeImageView(this, 36, 36);
         brand.setImageResource(R.drawable.ic_brand);
         TopAppBar toolbar = new TopAppBar(this, brand, getText(R.string.app_name));
+        ExpressiveIconButton credits = new ExpressiveIconButton(this, R.drawable.ic_info,
+                getText(R.string.credits), ButtonStyle.TEXT);
+        credits.setOnClickListener(_ -> CreditsSheet.show(this));
+        toolbar.addView(credits);
         ExpressiveIconButton theme = new ExpressiveIconButton(this, dark ? R.drawable.ic_sun : R.drawable.ic_moon,
                 getText(dark ? R.string.light : R.string.dark), ButtonStyle.ROW);
         theme.setOnClickListener(_ -> {
