@@ -1,3 +1,9 @@
+<!--
+Copyright © 2026 Alper Öztürk.
+SPDX-License-Identifier: LicenseRef-JustComponent-1.0
+See LICENSE for details.
+-->
+
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="40dp" android:height="40dp" android:viewportWidth="40" android:viewportHeight="40">
     <path android:fillColor="#6944DC" android:pathData="M3,10Q3,3 10,3H19V12Q19,19 12,19H3ZM3,21H12Q19,21 19,28V37H10Q3,37 3,30ZM21,21H37V30Q37,37 30,37H21Z"/>

@@ -1,3 +1,9 @@
+<!--
+Copyright © 2026 Alper Öztürk.
+SPDX-License-Identifier: LicenseRef-JustComponent-1.0
+See LICENSE for details.
+-->
+
 <resources>
     <color name="jc_background">#F6F4FC</color>
     <color name="jc_surface">#FFFEFF</color>

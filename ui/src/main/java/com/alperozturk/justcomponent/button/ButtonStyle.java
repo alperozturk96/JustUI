@@ -1,3 +1,9 @@
+/*
+ * Copyright © 2026 Alper Öztürk.
+ * SPDX-License-Identifier: LicenseRef-JustComponent-1.0
+ * See LICENSE for details.
+ */
+
 package com.alperozturk.justcomponent.button;
 
 import android.R.color;
