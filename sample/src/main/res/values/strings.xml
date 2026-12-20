@@ -1,0 +1,62 @@
+<resources>
+    <string name="app_name" translatable="false">JustComponent</string>
+    <string name="material">Material 3 Expressive</string>
+    <string name="dark">Use dark theme</string>
+    <string name="light">Use light theme</string>
+    <string name="controls">Controls</string>
+    <string name="fields">Fields</string>
+    <string name="feedback">Feedback</string>
+    <string name="dialogs">Dialogs</string>
+    <string name="buttons">Buttons</string>
+    <string name="filled">Filled</string>
+    <string name="tonal">Tonal</string>
+    <string name="outlined">Outlined</string>
+    <string name="text">Text</string>
+    <string name="elevated">Elevated</string>
+    <string name="disabled">Disabled</string>
+    <string name="icons">Icon buttons</string>
+    <string name="favorite">Favorite</string>
+    <string name="save">Bookmark</string>
+    <string name="add">Add</string>
+    <string name="pressed">%1$s tapped</string>
+    <string name="selection">Selection</string>
+    <string name="ticks">Show tick marks</string>
+    <string name="intensity">Intensity</string>
+    <string name="input">Text input</string>
+    <string name="single">Single line</string>
+    <string name="multi">Multiline</string>
+    <string name="hint">Write a note</string>
+    <string name="search">Suggestions</string>
+    <string name="search_hint">Search components</string>
+    <string name="pickers">Date and time</string>
+    <string name="standard_picker">Calendar and clock</string>
+    <string name="wheel_picker">Wheels</string>
+    <string name="time_12">12-hour · %1$s</string>
+    <string name="time_24">24-hour · %1$s</string>
+    <string name="loading">Loading indicators</string>
+    <string name="progress">Progress</string>
+    <string name="refresh">Tap or pull to refresh</string>
+    <string name="refreshed">Refreshed</string>
+    <string name="empty">Empty state</string>
+    <string name="empty_title">No bookmarks yet</string>
+    <string name="empty_message">Tap the bookmark icon to save an item.</string>
+    <string name="dialog_group">Alerts</string>
+    <string name="confirm">Confirmation dialog</string>
+    <string name="confirm_title">Save changes?</string>
+    <string name="confirm_body">Your new preferences will replace the previous ones.</string>
+    <string name="save_action">Save</string>
+    <string name="saved">Changes saved</string>
+    <string name="error">Error dialog</string>
+    <string name="error_title">Couldn’t save changes</string>
+    <string name="error_body">Your previous settings are still available. Try again later.</string>
+    <string name="sheets">Bottom sheets</string>
+    <string name="sheet">Custom content</string>
+    <string name="sheet_body">Drag the handle down or tap the close button to dismiss this sheet.</string>
+    <string name="choice">Choose a color</string>
+    <string-array name="colors">
+        <item>Violet</item>
+        <item>Lime</item>
+        <item>Apricot</item>
+        <item>Sky blue</item>
+    </string-array>
+</resources>

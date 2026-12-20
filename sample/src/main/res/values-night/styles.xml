@@ -1,0 +1,7 @@
+<resources>
+    <style name="GalleryTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:colorAccent">@color/jc_primary</item>
+        <item name="android:windowBackground">@color/jc_background</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>

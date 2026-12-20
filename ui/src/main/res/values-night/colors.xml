@@ -1,0 +1,17 @@
+<resources>
+    <color name="jc_background">#14121B</color>
+    <color name="jc_surface">#201E29</color>
+    <color name="jc_container">#292535</color>
+    <color name="jc_high">#373247</color>
+    <color name="jc_ink">#ECE6F8</color>
+    <color name="jc_muted">#C9C2D9</color>
+    <color name="jc_primary">#CBBBFF</color>
+    <color name="jc_on_primary">#310D85</color>
+    <color name="jc_tonal">#483389</color>
+    <color name="jc_on_tonal">#EAE2FF</color>
+    <color name="jc_tertiary">#3F5923</color>
+    <color name="jc_on_tertiary">#D2F49D</color>
+    <color name="jc_outline">#A49CB8</color>
+    <color name="jc_error">#FFB4AB</color>
+    <color name="jc_ripple">#33CBBBFF</color>
+</resources>

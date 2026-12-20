@@ -1,0 +1,32 @@
+plugins {
+    id 'com.android.application'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(26)
+    }
+}
+
+android {
+    namespace = 'com.alperozturk.justcomponent.sample'
+    compileSdk = 37
+    enableKotlin = false
+
+    defaultConfig {
+        applicationId = 'com.alperozturk.justcomponent.sample'
+        minSdk = 30
+        targetSdk = 37
+        versionCode = 1
+        versionName = '1.0'
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_26
+        targetCompatibility = JavaVersion.VERSION_26
+    }
+}
+
+dependencies {
+    implementation project(':ui')
+}

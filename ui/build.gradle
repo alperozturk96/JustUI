@@ -1,0 +1,25 @@
+plugins {
+    id 'com.android.library'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(26)
+    }
+}
+
+android {
+    namespace = 'com.alperozturk.justcomponent'
+    compileSdk = 37
+    enableKotlin = false
+    resourcePrefix = 'jc_'
+
+    defaultConfig {
+        minSdk = 26
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_26
+        targetCompatibility = JavaVersion.VERSION_26
+    }
+}

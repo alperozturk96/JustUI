@@ -1,0 +1,7 @@
+<resources>
+    <string name="jc_refresh">Refresh</string>
+    <string name="jc_refreshing">Refreshing</string>
+    <string name="jc_date">Select date</string>
+    <string name="jc_time">Select time</string>
+    <string name="jc_done">Done</string>
+</resources>
