@@ -1,26 +1,26 @@
 Copyright © 2026 Alper Öztürk.
-SPDX-License-Identifier: LicenseRef-JustComponent-1.0
+SPDX-License-Identifier: LicenseRef-JustUI-1.0
 See LICENSE for details.
 
-JustComponent Noncommercial Source-Sharing and No-AI License
+JustUI Noncommercial Source-Sharing and No-AI License
 
 All rights reserved except as granted here.
 
 1. Scope and permission
 
-Alper Öztürk is the original licensor of JustComponent. This license covers
-the JustComponent library, sample app, original resources and project files,
+Alper Öztürk is the original licensor of JustUI. This license covers
+the JustUI library, sample app, original resources and project files,
 in source and compiled form, to the extent the licensor holds the relevant
 rights. It also covers contributions made under this license. Each contributor
 retains the rights in their own contributions.
 
-Anyone may read, use, copy, build, modify, fork and redistribute JustComponent
+Anyone may read, use, copy, build, modify, fork and redistribute JustUI
 and incorporate it into applications, worldwide and without a license fee,
 subject to all the conditions below. These conditions apply to complete and
 partial copies, ports, translations and modified versions.
 
-A "covered work" is JustComponent, a fork or adaptation, or an application,
-library or service that incorporates or links to JustComponent or an adaptation.
+A "covered work" is JustUI, a fork or adaptation, or an application,
+library or service that incorporates or links to JustUI or an adaptation.
 Independent programs merely stored or distributed alongside it are excluded.
 Third-party tools, the Gradle wrapper, Android platform components and other
 independently licensed material retain their own licenses. This license grants
@@ -72,7 +72,7 @@ exercising the rights granted here.
 Every source and binary distribution must include this entire license, the
 copyright notices and the following visible credit, with the original spelling:
 
-    JustComponent by Alper Öztürk
+    JustUI by Alper Öztürk
 
 Display the credit in the project's main description or distribution page and
 in an easily accessible About, Credits or Licenses view in each application or

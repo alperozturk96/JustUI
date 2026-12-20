@@ -1,23 +1,23 @@
 <!--
 Copyright © 2026 Alper Öztürk.
-SPDX-License-Identifier: LicenseRef-JustComponent-1.0
+SPDX-License-Identifier: LicenseRef-JustUI-1.0
 See LICENSE for details.
 -->
 
 <resources>
-    <style name="jc_wheel_pickers">
-        <item name="android:datePickerStyle">@style/jc_wheel_date</item>
-        <item name="android:timePickerStyle">@style/jc_wheel_time</item>
-        <item name="android:colorAccent">@color/jc_primary</item>
-        <item name="android:textColorPrimary">@color/jc_ink</item>
-        <item name="android:textColorSecondary">@color/jc_muted</item>
+    <style name="justui_wheel_pickers">
+        <item name="android:datePickerStyle">@style/justui_wheel_date</item>
+        <item name="android:timePickerStyle">@style/justui_wheel_time</item>
+        <item name="android:colorAccent">@color/justui_primary</item>
+        <item name="android:textColorPrimary">@color/justui_ink</item>
+        <item name="android:textColorSecondary">@color/justui_muted</item>
     </style>
-    <style name="jc_wheel_date" parent="android:style/Widget.Material.DatePicker">
+    <style name="justui_wheel_date" parent="android:style/Widget.Material.DatePicker">
         <item name="android:datePickerMode">spinner</item>
         <item name="android:calendarViewShown">false</item>
         <item name="android:spinnersShown">true</item>
     </style>
-    <style name="jc_wheel_time" parent="android:style/Widget.Material.TimePicker">
+    <style name="justui_wheel_time" parent="android:style/Widget.Material.TimePicker">
         <item name="android:timePickerMode">spinner</item>
     </style>
 </resources>

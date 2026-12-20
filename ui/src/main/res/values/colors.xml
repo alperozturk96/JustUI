@@ -1,23 +1,23 @@
 <!--
 Copyright © 2026 Alper Öztürk.
-SPDX-License-Identifier: LicenseRef-JustComponent-1.0
+SPDX-License-Identifier: LicenseRef-JustUI-1.0
 See LICENSE for details.
 -->
 
 <resources>
-    <color name="jc_background">#F6F4FC</color>
-    <color name="jc_surface">#FFFEFF</color>
-    <color name="jc_container">#EFECF7</color>
-    <color name="jc_high">#E5E1F1</color>
-    <color name="jc_ink">#201D2A</color>
-    <color name="jc_muted">#5F596F</color>
-    <color name="jc_primary">#6041C9</color>
-    <color name="jc_on_primary">#FFFFFF</color>
-    <color name="jc_tonal">#E8DFFF</color>
-    <color name="jc_on_tonal">#392072</color>
-    <color name="jc_tertiary">#D2F49D</color>
-    <color name="jc_on_tertiary">#1F3804</color>
-    <color name="jc_outline">#817A93</color>
-    <color name="jc_error">#B3261E</color>
-    <color name="jc_ripple">#226041C9</color>
+    <color name="justui_background">#F6F4FC</color>
+    <color name="justui_surface">#FFFEFF</color>
+    <color name="justui_container">#EFECF7</color>
+    <color name="justui_high">#E5E1F1</color>
+    <color name="justui_ink">#201D2A</color>
+    <color name="justui_muted">#5F596F</color>
+    <color name="justui_primary">#6041C9</color>
+    <color name="justui_on_primary">#FFFFFF</color>
+    <color name="justui_tonal">#E8DFFF</color>
+    <color name="justui_on_tonal">#392072</color>
+    <color name="justui_tertiary">#D2F49D</color>
+    <color name="justui_on_tertiary">#1F3804</color>
+    <color name="justui_outline">#817A93</color>
+    <color name="justui_error">#B3261E</color>
+    <color name="justui_ripple">#226041C9</color>
 </resources>

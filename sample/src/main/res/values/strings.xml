@@ -1,11 +1,11 @@
 <!--
 Copyright © 2026 Alper Öztürk.
-SPDX-License-Identifier: LicenseRef-JustComponent-1.0
+SPDX-License-Identifier: LicenseRef-JustUI-1.0
 See LICENSE for details.
 -->
 
 <resources>
-    <string name="app_name" translatable="false">JustComponent</string>
+    <string name="app_name" translatable="false">JustUI</string>
     <string name="credits">Credits and license</string>
     <string name="license_unavailable">Unable to open the license.</string>
     <string name="material">Material 3 Expressive</string>

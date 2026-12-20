@@ -1,13 +1,13 @@
 <!--
 Copyright © 2026 Alper Öztürk.
-SPDX-License-Identifier: LicenseRef-JustComponent-1.0
+SPDX-License-Identifier: LicenseRef-JustUI-1.0
 See LICENSE for details.
 -->
 
 <resources>
-    <string name="jc_refresh">Refresh</string>
-    <string name="jc_refreshing">Refreshing</string>
-    <string name="jc_date">Select date</string>
-    <string name="jc_time">Select time</string>
-    <string name="jc_done">Done</string>
+    <string name="justui_refresh">Refresh</string>
+    <string name="justui_refreshing">Refreshing</string>
+    <string name="justui_date">Select date</string>
+    <string name="justui_time">Select time</string>
+    <string name="justui_done">Done</string>
 </resources>

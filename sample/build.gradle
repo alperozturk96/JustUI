@@ -1,6 +1,6 @@
 /*
  * Copyright © 2026 Alper Öztürk.
- * SPDX-License-Identifier: LicenseRef-JustComponent-1.0
+ * SPDX-License-Identifier: LicenseRef-JustUI-1.0
  * See LICENSE for details.
  */
 
@@ -15,12 +15,12 @@ java {
 }
 
 android {
-    namespace = 'com.alperozturk.justcomponent.sample'
+    namespace = 'com.alperozturk.justui.sample'
     compileSdk = 37
     enableKotlin = false
 
     defaultConfig {
-        applicationId = 'com.alperozturk.justcomponent.sample'
+        applicationId = 'com.alperozturk.justui.sample'
         minSdk = 30
         targetSdk = 37
         versionCode = 1
