@@ -22,217 +22,217 @@ import java.util.function.Function;
 import static com.alperozturk.justui.Units.dp;
 import static com.alperozturk.justui.Units.sp;
 
-public interface Components {
-    FrameLayout build(Element<?, ?> element);
+public abstract class Components {
+    public abstract FrameLayout build(Element<?, ?> element);
 
-    default JustUI.verticalLayout verticalLayout() {
-        return new JustUI.verticalLayout();
+    public static JustUI.vertical vertical() {
+        return new JustUI.vertical();
     }
 
-    default JustUI.verticalLayout verticalLayout(Element<?, ?>... children) {
-        return new JustUI.verticalLayout(children);
+    public static JustUI.vertical vertical(Element<?, ?>... children) {
+        return new JustUI.vertical(children);
     }
 
-    default JustUI.verticalLayout verticalLayout(Dp gap, Element<?, ?>... children) {
-        return new JustUI.verticalLayout(gap, children);
+    public static JustUI.vertical vertical(Dp gap, Element<?, ?>... children) {
+        return new JustUI.vertical(gap, children);
     }
 
-    default JustUI.horizontalLayout horizontalLayout() {
-        return new JustUI.horizontalLayout();
+    public static JustUI.horizontal horizontal() {
+        return new JustUI.horizontal();
     }
 
-    default JustUI.horizontalLayout horizontalLayout(Element<?, ?>... children) {
-        return new JustUI.horizontalLayout(children);
+    public static JustUI.horizontal horizontal(Element<?, ?>... children) {
+        return new JustUI.horizontal(children);
     }
 
-    default JustUI.horizontalLayout horizontalLayout(Dp gap, Element<?, ?>... children) {
-        return new JustUI.horizontalLayout(gap, children);
+    public static JustUI.horizontal horizontal(Dp gap, Element<?, ?>... children) {
+        return new JustUI.horizontal(gap, children);
     }
 
-    default JustUI.overlayLayout overlayLayout(Element<?, ?>... children) {
-        return new JustUI.overlayLayout(children);
+    public static JustUI.overlay overlay(Element<?, ?>... children) {
+        return new JustUI.overlay(children);
     }
 
-    default JustUI.text text() {
+    public static JustUI.text text() {
         return new JustUI.text();
     }
 
-    default JustUI.text text(CharSequence label) {
+    public static JustUI.text text(CharSequence label) {
         return new JustUI.text(label);
     }
 
-    default JustUI.text text(int resource) {
+    public static JustUI.text text(int resource) {
         return new JustUI.text(resource);
     }
 
-    default JustUI.text text(CharSequence label, Sp size) {
+    public static JustUI.text text(CharSequence label, Sp size) {
         return new JustUI.text(label, size);
     }
 
-    default JustUI.expressiveButton expressiveButton() {
-        return new JustUI.expressiveButton();
+    public static JustUI.button button() {
+        return new JustUI.button();
     }
 
-    default JustUI.expressiveButton expressiveButton(CharSequence label) {
-        return new JustUI.expressiveButton(label);
+    public static JustUI.button button(CharSequence label) {
+        return new JustUI.button(label);
     }
 
-    default JustUI.expressiveButton expressiveButton(int labelResource) {
-        return new JustUI.expressiveButton(labelResource);
+    public static JustUI.button button(int labelResource) {
+        return new JustUI.button(labelResource);
     }
 
-    default JustUI.expressiveButton expressiveButton(CharSequence label, Runnable action) {
-        return new JustUI.expressiveButton(label, action);
+    public static JustUI.button button(CharSequence label, Runnable action) {
+        return new JustUI.button(label, action);
     }
 
-    default JustUI.expressiveButton expressiveButton(CharSequence label, ButtonStyle style) {
-        return new JustUI.expressiveButton(label, style);
+    public static JustUI.button button(CharSequence label, ButtonStyle style) {
+        return new JustUI.button(label, style);
     }
 
-    default JustUI.expressiveButton expressiveButton(CharSequence label, ButtonStyle style, Runnable action) {
-        return new JustUI.expressiveButton(label, style, action);
+    public static JustUI.button button(CharSequence label, ButtonStyle style, Runnable action) {
+        return new JustUI.button(label, style, action);
     }
 
-    default JustUI.expressiveButton expressiveButton(int labelResource, ButtonStyle style, Runnable action) {
-        return new JustUI.expressiveButton(labelResource, style, action);
+    public static JustUI.button button(int labelResource, ButtonStyle style, Runnable action) {
+        return new JustUI.button(labelResource, style, action);
     }
 
-    default JustUI.expressiveIconButton expressiveIconButton(int image, CharSequence label) {
-        return new JustUI.expressiveIconButton(image, label);
+    public static JustUI.iconButton iconButton(int image, CharSequence label) {
+        return new JustUI.iconButton(image, label);
     }
 
-    default JustUI.expressiveIconButton expressiveIconButton(int image, CharSequence label, ButtonStyle style) {
-        return new JustUI.expressiveIconButton(image, label, style);
+    public static JustUI.iconButton iconButton(int image, CharSequence label, ButtonStyle style) {
+        return new JustUI.iconButton(image, label, style);
     }
 
-    default JustUI.expressiveIconButton expressiveIconButton(int image, CharSequence label, ButtonStyle style, Runnable action) {
-        return new JustUI.expressiveIconButton(image, label, style, action);
+    public static JustUI.iconButton iconButton(int image, CharSequence label, ButtonStyle style, Runnable action) {
+        return new JustUI.iconButton(image, label, style, action);
     }
 
-    default JustUI.expressiveTextField expressiveTextField() {
-        return new JustUI.expressiveTextField();
+    public static JustUI.textField textField() {
+        return new JustUI.textField();
     }
 
-    default JustUI.expressiveTextField expressiveTextField(CharSequence hint) {
-        return new JustUI.expressiveTextField(hint);
+    public static JustUI.textField textField(CharSequence hint) {
+        return new JustUI.textField(hint);
     }
 
-    default JustUI.expressiveTextField expressiveTextField(CharSequence hint, int limit) {
-        return new JustUI.expressiveTextField(hint, limit);
+    public static JustUI.textField textField(CharSequence hint, int limit) {
+        return new JustUI.textField(hint, limit);
     }
 
-    default JustUI.expressiveTextField expressiveTextField(CharSequence hint, int limit, boolean multiline) {
-        return new JustUI.expressiveTextField(hint, limit, multiline);
+    public static JustUI.textField textField(CharSequence hint, int limit, boolean multiline) {
+        return new JustUI.textField(hint, limit, multiline);
     }
 
-    default JustUI.pickerField pickerField(CharSequence value) {
+    public static JustUI.pickerField pickerField(CharSequence value) {
         return new JustUI.pickerField(value);
     }
 
-    default JustUI.pickerField pickerField(CharSequence value, int icon) {
+    public static JustUI.pickerField pickerField(CharSequence value, int icon) {
         return new JustUI.pickerField(value, icon);
     }
 
-    default JustUI.pickerField pickerField(CharSequence value, int icon, Runnable action) {
+    public static JustUI.pickerField pickerField(CharSequence value, int icon, Runnable action) {
         return new JustUI.pickerField(value, icon, action);
     }
 
-    default JustUI.expressiveSwitch expressiveSwitch() {
-        return new JustUI.expressiveSwitch();
+    public static JustUI.toggle toggle() {
+        return new JustUI.toggle();
     }
 
-    default JustUI.expressiveSwitch expressiveSwitch(CharSequence title) {
-        return new JustUI.expressiveSwitch(title);
+    public static JustUI.toggle toggle(CharSequence title) {
+        return new JustUI.toggle(title);
     }
 
-    default JustUI.expressiveSwitch expressiveSwitch(CharSequence title, boolean initial) {
-        return new JustUI.expressiveSwitch(title, initial);
+    public static JustUI.toggle toggle(CharSequence title, boolean initial) {
+        return new JustUI.toggle(title, initial);
     }
 
-    default JustUI.expressiveSwitch expressiveSwitch(CharSequence title, State<Boolean> state) {
-        return new JustUI.expressiveSwitch(title, state);
+    public static JustUI.toggle toggle(CharSequence title, State<Boolean> state) {
+        return new JustUI.toggle(title, state);
     }
 
-    default JustUI.image image(int drawable) {
+    public static JustUI.image image(int drawable) {
         return new JustUI.image(drawable);
     }
 
-    default JustUI.image image(int drawable, CharSequence description) {
+    public static JustUI.image image(int drawable, CharSequence description) {
         return new JustUI.image(drawable, description);
     }
 
-    default JustUI.expressiveSlider expressiveSlider() {
-        return new JustUI.expressiveSlider();
+    public static JustUI.slider slider() {
+        return new JustUI.slider();
     }
 
-    default JustUI.expressiveSlider expressiveSlider(int minimum, int maximum, int value) {
-        return new JustUI.expressiveSlider(minimum, maximum, value);
+    public static JustUI.slider slider(int minimum, int maximum, int value) {
+        return new JustUI.slider(minimum, maximum, value);
     }
 
-    default JustUI.expressiveSuggestions expressiveSuggestions() {
-        return new JustUI.expressiveSuggestions();
+    public static JustUI.suggestions suggestions() {
+        return new JustUI.suggestions();
     }
 
-    default JustUI.expressiveSuggestions expressiveSuggestions(List<String> items) {
-        return new JustUI.expressiveSuggestions(items);
+    public static JustUI.suggestions suggestions(List<String> items) {
+        return new JustUI.suggestions(items);
     }
 
-    default JustUI.expressiveProgress expressiveProgress() {
-        return new JustUI.expressiveProgress();
+    public static JustUI.progress progress() {
+        return new JustUI.progress();
     }
 
-    default JustUI.expressiveProgress expressiveProgress(float progress) {
-        return new JustUI.expressiveProgress(progress);
+    public static JustUI.progress progress(float progress) {
+        return new JustUI.progress(progress);
     }
 
-    default JustUI.expressiveNavigation expressiveNavigation(CharSequence... labels) {
-        return new JustUI.expressiveNavigation(labels);
+    public static JustUI.tabs tabs(CharSequence... labels) {
+        return new JustUI.tabs(labels);
     }
 
-    default <V extends View> JustUI.custom<V> wrap(V view) {
+    public static <V extends View> JustUI.custom<V> wrap(V view) {
         return new JustUI.custom<>(view);
     }
 
-    default <V extends View> JustUI.custom<V> custom(Function<Context, V> factory) {
+    public static <V extends View> JustUI.custom<V> custom(Function<Context, V> factory) {
         return new JustUI.custom<>(factory);
     }
 
-    default JustUI.custom<ProgressBar> expressiveLoadingIndicator() {
+    public static JustUI.custom<ProgressBar> loading() {
         return new JustUI.custom<ProgressBar>(ProgressBar::new).wrapContent();
     }
 
-    default JustUI.custom<RefreshLayout> refreshLayout(Element<?, ?> content, Runnable refresh) {
-        return new JustUI.custom<RefreshLayout>(context -> new RefreshLayout(context, build(content), refresh));
+    public static JustUI.custom<RefreshLayout> refresh(Element<?, ?> content, Runnable refresh) {
+        return new JustUI.custom<RefreshLayout>(context -> new RefreshLayout(context, JustUI.build(context, content), refresh));
     }
 
-    default JustUI.custom<ScrollView> scrollView(Element<?, ?> content) {
+    public static JustUI.custom<ScrollView> scroll(Element<?, ?> content) {
         return new JustUI.custom<ScrollView>(context -> {
             final var scroll = new ScrollView(context);
             scroll.setFillViewport(true);
             scroll.setVerticalScrollBarEnabled(false);
-            scroll.addView(build(content));
+            scroll.addView(JustUI.build(context, content));
 
             return scroll;
         });
     }
 
-    default JustUI.image fixedSizeImage(int drawable, Dp width, Dp height) {
+    public static JustUI.image image(int drawable, Dp width, Dp height) {
         return image(drawable).frame(width, height);
     }
 
-    default JustUI.horizontalLayout topAppBar(CharSequence title) {
-        return topAppBar(null, title);
+    public static JustUI.horizontal appBar(CharSequence title) {
+        return appBar(null, title);
     }
 
-    default JustUI.horizontalLayout topAppBar(Element<?, ?> leading, CharSequence title) {
-        final var bar = horizontalLayout().spacing(dp(8)).minHeight(dp(64)).padding(dp(12), dp(4));
+    public static JustUI.horizontal appBar(Element<?, ?> leading, CharSequence title) {
+        final var bar = horizontal().spacing(dp(8)).minHeight(dp(64)).padding(dp(12), dp(4));
         if (leading != null) bar.add(leading);
 
         return bar.add(text(title, sp(22)).fillWidth().lineLimit(1));
     }
 
-    default JustUI.verticalLayout emptyState(int icon, CharSequence title, CharSequence message) {
-        return verticalLayout(dp(12),
+    public static JustUI.vertical emptyState(int icon, CharSequence title, CharSequence message) {
+        return vertical(dp(12),
                 image(icon).frame(dp(72), dp(72)).accessibilityHidden(true),
                 text(title, sp(22)).bold().centerText(),
                 text(message, sp(14)).centerText()).alignment(Gravity.CENTER).padding(dp(24));

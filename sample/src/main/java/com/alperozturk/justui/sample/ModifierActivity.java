@@ -35,49 +35,49 @@ public final class ModifierActivity extends Activity {
         if (saved != null) count.set(saved.getInt(COUNT));
 
         final var ui = new JustUI(this);
-        final var verticalLayout = ui.verticalLayout();
-        verticalLayout.addPadding(dp(16));
-        verticalLayout.fillWidth();
-        verticalLayout.spacing(dp(12));
-        verticalLayout.alignment(Gravity.CENTER_HORIZONTAL);
-        verticalLayout.textSize(sp(16));
+        final var layout = JustUI.vertical();
+        layout.addPadding(dp(16));
+        layout.fillWidth();
+        layout.spacing(dp(12));
+        layout.alignment(Gravity.CENTER_HORIZONTAL);
+        layout.textSize(sp(16));
 
-        verticalLayout.add(ui.text("JustUI", sp(28)).bold().centerText());
-        verticalLayout.add(ui.text("Button modifiers").centerText());
+        layout.add(JustUI.text("JustUI", sp(28)).bold().centerText());
+        layout.add(JustUI.text("Button modifiers").centerText());
 
-        final var button = ui.expressiveButton("OK");
+        final var button = JustUI.button("OK");
         button.width(dp(100));
         button.height(dp(50));
         button.textSize(sp(16));
         button.onClick(this::increment);
         button.bind(enabled, (item, value) -> item.enabled(value));
         button.bind(width, (item, value) -> item.width(dp(value)));
-        verticalLayout.add(button);
+        layout.add(button);
 
         final Modifier<Element<?, ?>> action = item -> item.fillWidth().minHeight(dp(48));
-        final var counter = ui.text("").bold().textSize(sp(22)).centerText()
+        final var counter = JustUI.text("").bold().textSize(sp(22)).centerText()
                 .bind(count, (text, value) -> text.text("Count  " + value));
-        verticalLayout.add(counter);
-        verticalLayout.add(ui.horizontalLayout(
-                ui.expressiveButton("Reset", ButtonStyle.TONAL, () -> count.set(0)).modifier(action),
-                ui.expressiveButton("Add", this::increment).modifier(action)
+        layout.add(counter);
+        layout.add(JustUI.horizontal(
+                JustUI.button("Reset", ButtonStyle.TONAL, () -> count.set(0)).modifier(action),
+                JustUI.button("Add", this::increment).modifier(action)
         ).spacing(dp(8)));
 
-        final var controls = ui.verticalLayout(dp(8)).addPadding(dp(16))
+        final var controls = JustUI.vertical(dp(8)).addPadding(dp(16))
                 .backgroundColor(0xfff3edf7).cornerRadius(dp(20)).marginTop(dp(12));
-        controls.add(ui.expressiveSwitch("Enable OK", enabled));
-        controls.add(ui.text().bind(width, (label, value) -> label.text("Width  " + value + " dp")));
-        controls.add(ui.expressiveSlider(MIN_WIDTH, MAX_WIDTH, width.get())
+        controls.add(JustUI.toggle("Enable OK", enabled));
+        controls.add(JustUI.text().bind(width, (label, value) -> label.text("Width  " + value + " dp")));
+        controls.add(JustUI.slider(MIN_WIDTH, MAX_WIDTH, width.get())
                 .accessibilityLabel("Button width").onChange(width::set));
-        controls.add(ui.expressiveTextField("Change the button label", 16)
+        controls.add(JustUI.textField("Change the button label", 16)
                 .onChange(value -> button.text(value.isEmpty() ? "OK" : value)));
-        final var time = ui.pickerField("Choose a time", android.R.drawable.ic_menu_recent_history);
+        final var time = JustUI.pickerField("Choose a time", android.R.drawable.ic_menu_recent_history);
         time.onClick(() -> ui.timeWheels("Time", LocalTime.now(), JustUI.TimeFormat.HOUR_24,
                 selected -> time.text(selected.withSecond(0).withNano(0).toString())));
         controls.add(time);
-        verticalLayout.add(controls);
+        layout.add(controls);
 
-        ui.add(ui.scrollView(verticalLayout).fillSize());
+        ui.add(JustUI.scroll(layout).fillSize());
     }
 
     private void increment() {

@@ -35,7 +35,7 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.IntConsumer;
 
-public final class JustUI implements Presentations {
+public final class JustUI extends Presentations {
     private final Context context;
     private final FrameLayout root;
     private boolean installed;
@@ -69,6 +69,10 @@ public final class JustUI implements Presentations {
 
     @Override
     public FrameLayout build(Element<?, ?> element) {
+        return build(context, element);
+    }
+
+    static FrameLayout build(Context context, Element<?, ?> element) {
         final var host = new FrameLayout(context);
         element.claim(null);
         element.mount(context, host);
@@ -76,18 +80,18 @@ public final class JustUI implements Presentations {
         return host;
     }
 
-    public static final class verticalLayout extends Stack<verticalLayout> {
-        public verticalLayout() {
+    public static final class vertical extends Stack<vertical> {
+        public vertical() {
             super(LinearLayout.VERTICAL);
         }
 
-        public verticalLayout(Element<?, ?>... children) {
+        public vertical(Element<?, ?>... children) {
             this();
 
             addAll(children);
         }
 
-        public verticalLayout(Dp gap, Element<?, ?>... children) {
+        public vertical(Dp gap, Element<?, ?>... children) {
             this();
             spacing(gap);
 
@@ -95,23 +99,23 @@ public final class JustUI implements Presentations {
         }
 
         @Override
-        protected verticalLayout self() {
+        protected vertical self() {
             return this;
         }
     }
 
-    public static final class horizontalLayout extends Stack<horizontalLayout> {
-        public horizontalLayout() {
+    public static final class horizontal extends Stack<horizontal> {
+        public horizontal() {
             super(LinearLayout.HORIZONTAL);
         }
 
-        public horizontalLayout(Element<?, ?>... children) {
+        public horizontal(Element<?, ?>... children) {
             this();
 
             addAll(children);
         }
 
-        public horizontalLayout(Dp gap, Element<?, ?>... children) {
+        public horizontal(Dp gap, Element<?, ?>... children) {
             this();
             spacing(gap);
 
@@ -119,20 +123,20 @@ public final class JustUI implements Presentations {
         }
 
         @Override
-        protected horizontalLayout self() {
+        protected horizontal self() {
             return this;
         }
     }
 
-    public static final class overlayLayout extends Group<FrameLayout, overlayLayout> {
-        public overlayLayout(Element<?, ?>... children) {
+    public static final class overlay extends Group<FrameLayout, overlay> {
+        public overlay(Element<?, ?>... children) {
             super(FrameLayout::new);
 
             addAll(children);
         }
 
         @Override
-        protected overlayLayout self() {
+        protected overlay self() {
             return this;
         }
     }
@@ -166,92 +170,92 @@ public final class JustUI implements Presentations {
         }
     }
 
-    public static final class expressiveButton extends TextElement<Button, expressiveButton> {
-        public expressiveButton() {
+    public static final class button extends TextElement<Button, button> {
+        public button() {
             this("");
         }
 
-        public expressiveButton(CharSequence label) {
+        public button(CharSequence label) {
             this(label, ButtonStyle.FILLED);
         }
 
-        public expressiveButton(int labelResource) {
+        public button(int labelResource) {
             this();
 
             text(labelResource);
         }
 
-        public expressiveButton(CharSequence label, Runnable action) {
+        public button(CharSequence label, Runnable action) {
             this(label);
 
             onClick(action);
         }
 
-        public expressiveButton(CharSequence label, ButtonStyle style) {
+        public button(CharSequence label, ButtonStyle style) {
             super(context -> Theme.button(context, label, style));
         }
 
-        public expressiveButton(CharSequence label, ButtonStyle style, Runnable action) {
+        public button(CharSequence label, ButtonStyle style, Runnable action) {
             this(label, style);
 
             onClick(action);
         }
 
-        public expressiveButton(int labelResource, ButtonStyle style, Runnable action) {
+        public button(int labelResource, ButtonStyle style, Runnable action) {
             this("", style, action);
 
             text(labelResource);
         }
 
-        public expressiveButton style(ButtonStyle style) {
+        public button style(ButtonStyle style) {
             return configure(button -> Theme.style(button, style));
         }
 
         @Override
-        protected expressiveButton self() {
+        protected button self() {
             return this;
         }
     }
 
-    public static final class expressiveIconButton extends Element<ImageButton, expressiveIconButton> {
-        public expressiveIconButton(int image, CharSequence label) {
+    public static final class iconButton extends Element<ImageButton, iconButton> {
+        public iconButton(int image, CharSequence label) {
             this(image, label, ButtonStyle.TEXT);
         }
 
-        public expressiveIconButton(int image, CharSequence label, ButtonStyle style) {
+        public iconButton(int image, CharSequence label, ButtonStyle style) {
             super(context -> Theme.iconButton(context, image, label, style));
         }
 
-        public expressiveIconButton(int image, CharSequence label, ButtonStyle style, Runnable action) {
+        public iconButton(int image, CharSequence label, ButtonStyle style, Runnable action) {
             this(image, label, style);
 
             onClick(action);
         }
 
-        public expressiveIconButton icon(int drawable) {
+        public iconButton icon(int drawable) {
             return configure(button -> button.setImageResource(drawable));
         }
 
         @Override
-        protected expressiveIconButton self() {
+        protected iconButton self() {
             return this;
         }
     }
 
-    public static final class expressiveTextField extends TextElement<EditText, expressiveTextField> {
-        public expressiveTextField() {
+    public static final class textField extends TextElement<EditText, textField> {
+        public textField() {
             this("");
         }
 
-        public expressiveTextField(CharSequence hint) {
+        public textField(CharSequence hint) {
             this(hint, 0, false);
         }
 
-        public expressiveTextField(CharSequence hint, int limit) {
+        public textField(CharSequence hint, int limit) {
             this(hint, limit, false);
         }
 
-        public expressiveTextField(CharSequence hint, int limit, boolean multiline) {
+        public textField(CharSequence hint, int limit, boolean multiline) {
             super(context -> Theme.field(new EditText(context)));
             if (limit < 0) throw new IllegalArgumentException("Expected a nonnegative text limit");
 
@@ -263,19 +267,19 @@ public final class JustUI implements Presentations {
             });
         }
 
-        public expressiveTextField hint(CharSequence hint) {
+        public textField hint(CharSequence hint) {
             return configure(field -> field.setHint(hint));
         }
 
-        public expressiveTextField inputType(int type) {
+        public textField inputType(int type) {
             return configure(field -> field.setInputType(type));
         }
 
-        public expressiveTextField keyboardAction(int action) {
+        public textField keyboardAction(int action) {
             return configure(field -> field.setImeOptions(action));
         }
 
-        public expressiveTextField onChange(Consumer<String> change) {
+        public textField onChange(Consumer<String> change) {
             return configure(field -> field.addTextChangedListener(new TextWatcher() {
                 @Override
                 public void beforeTextChanged(CharSequence value, int start, int count, int after) {}
@@ -290,7 +294,7 @@ public final class JustUI implements Presentations {
             }));
         }
 
-        public expressiveTextField value(State<String> state) {
+        public textField value(State<String> state) {
             bind(state, (field, value) -> {
                 if (!Objects.equals(field.view().getText().toString(), value)) field.text(value);
             });
@@ -299,7 +303,7 @@ public final class JustUI implements Presentations {
         }
 
         @Override
-        protected expressiveTextField self() {
+        protected textField self() {
             return this;
         }
     }
@@ -329,10 +333,10 @@ public final class JustUI implements Presentations {
         }
     }
 
-    public static final class expressiveSwitch extends TextElement<Switch, expressiveSwitch> {
+    public static final class toggle extends TextElement<Switch, toggle> {
         private final List<Consumer<Boolean>> changes = new ArrayList<>();
 
-        public expressiveSwitch() {
+        public toggle() {
             super(Switch::new);
 
             configure(toggle -> toggle.setOnCheckedChangeListener((_, checked) -> {
@@ -340,35 +344,35 @@ public final class JustUI implements Presentations {
             }));
         }
 
-        public expressiveSwitch(CharSequence title) {
+        public toggle(CharSequence title) {
             this();
 
             text(title);
         }
 
-        public expressiveSwitch(CharSequence title, boolean initial) {
+        public toggle(CharSequence title, boolean initial) {
             this(title);
 
             checked(initial);
         }
 
-        public expressiveSwitch(CharSequence title, State<Boolean> state) {
+        public toggle(CharSequence title, State<Boolean> state) {
             this(title);
-            bind(state, expressiveSwitch::checked);
+            bind(state, toggle::checked);
 
             onChange(state::set);
         }
 
-        public expressiveSwitch checked(boolean checked) {
+        public toggle checked(boolean checked) {
             return configure(toggle -> toggle.setChecked(checked));
         }
 
-        public expressiveSwitch onChange(Consumer<Boolean> action) {
+        public toggle onChange(Consumer<Boolean> action) {
             return configure(_ -> changes.add(action));
         }
 
         @Override
-        protected expressiveSwitch self() {
+        protected toggle self() {
             return this;
         }
     }
@@ -404,19 +408,19 @@ public final class JustUI implements Presentations {
         }
     }
 
-    public static final class expressiveSlider extends Element<SeekBar, expressiveSlider> {
-        public expressiveSlider() {
+    public static final class slider extends Element<SeekBar, slider> {
+        public slider() {
             super(SeekBar::new);
         }
 
-        public expressiveSlider(int minimum, int maximum, int value) {
+        public slider(int minimum, int maximum, int value) {
             this();
             range(minimum, maximum);
 
             value(value);
         }
 
-        public expressiveSlider range(int min, int max) {
+        public slider range(int min, int max) {
             if (max < min) throw new IllegalArgumentException("Invalid range");
 
             return configure(slider -> {
@@ -427,11 +431,11 @@ public final class JustUI implements Presentations {
             });
         }
 
-        public expressiveSlider value(int value) {
+        public slider value(int value) {
             return configure(slider -> slider.setProgress(value));
         }
 
-        public expressiveSlider onChange(IntConsumer action) {
+        public slider onChange(IntConsumer action) {
             return configure(slider -> slider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
                 @Override
                 public void onProgressChanged(SeekBar bar, int value, boolean fromUser) {
@@ -447,60 +451,60 @@ public final class JustUI implements Presentations {
         }
 
         @Override
-        protected expressiveSlider self() {
+        protected slider self() {
             return this;
         }
     }
 
-    public static final class expressiveSuggestions extends TextElement<AutoCompleteTextView, expressiveSuggestions> {
-        public expressiveSuggestions() {
+    public static final class suggestions extends TextElement<AutoCompleteTextView, suggestions> {
+        public suggestions() {
             super(context -> Theme.field(new AutoCompleteTextView(context)));
         }
 
-        public expressiveSuggestions(List<String> items) {
+        public suggestions(List<String> items) {
             this();
 
             suggestions(items);
         }
 
-        public expressiveSuggestions suggestions(List<String> items) {
+        public suggestions suggestions(List<String> items) {
             final var data = new ArrayList<>(items);
 
             return configure(field -> field.setAdapter(new ArrayAdapter<>(field.getContext(),
                     android.R.layout.simple_dropdown_item_1line, data)));
         }
 
-        public expressiveSuggestions threshold(int count) {
+        public suggestions threshold(int count) {
             return configure(field -> field.setThreshold(count));
         }
 
-        public expressiveSuggestions onSelect(Consumer<String> selection) {
+        public suggestions onSelect(Consumer<String> selection) {
             return configure(field -> field.setOnItemClickListener((parent, _, index, _) ->
                     selection.accept((String) parent.getItemAtPosition(index))));
         }
 
         @Override
-        protected expressiveSuggestions self() {
+        protected suggestions self() {
             return this;
         }
     }
 
-    public static final class expressiveProgress extends Element<ProgressBar, expressiveProgress> {
+    public static final class progress extends Element<ProgressBar, progress> {
         private static final int STEPS = 1000;
 
-        public expressiveProgress() {
+        public progress() {
             super(context -> new ProgressBar(context, null, android.R.attr.progressBarStyleHorizontal));
 
             configure(bar -> bar.setMax(STEPS));
         }
 
-        public expressiveProgress(float progress) {
+        public progress(float progress) {
             this();
 
             value(progress);
         }
 
-        public expressiveProgress value(float fraction) {
+        public progress value(float fraction) {
             if (!(fraction >= 0 && fraction <= 1)) throw new IllegalArgumentException("Expected progress in [0, 1]");
 
             return configure(bar -> {
@@ -510,34 +514,34 @@ public final class JustUI implements Presentations {
             });
         }
 
-        public expressiveProgress indeterminate(boolean indeterminate) {
+        public progress indeterminate(boolean indeterminate) {
             return configure(bar -> bar.setIndeterminate(indeterminate));
         }
 
         @Override
-        protected expressiveProgress self() {
+        protected progress self() {
             return this;
         }
     }
 
-    public static final class expressiveNavigation extends Stack<expressiveNavigation> {
-        private final List<expressiveButton> items = new ArrayList<>();
+    public static final class tabs extends Stack<tabs> {
+        private final List<button> items = new ArrayList<>();
         private IntConsumer listener;
         private int selected;
 
-        public expressiveNavigation(CharSequence... labels) {
+        public tabs(CharSequence... labels) {
             super(LinearLayout.HORIZONTAL);
 
             for (final var label : labels) item(label);
         }
 
-        public expressiveNavigation item(CharSequence label) {
+        public tabs item(CharSequence label) {
             return item(0, label);
         }
 
-        public expressiveNavigation item(int icon, CharSequence label) {
+        public tabs item(int icon, CharSequence label) {
             int index = items.size();
-            final var item = new expressiveButton(label, ButtonStyle.TEXT, () -> select(index));
+            final var item = new button(label, ButtonStyle.TEXT, () -> select(index));
             if (icon != 0) item.icons(icon, 0);
             item.fillWidth().selected(index == selected);
             items.add(item);
@@ -545,7 +549,7 @@ public final class JustUI implements Presentations {
             return add(item);
         }
 
-        public expressiveNavigation select(int index) {
+        public tabs select(int index) {
             if (index < 0 || index >= items.size()) throw new IndexOutOfBoundsException(Integer.toString(index));
             if (index == selected) return this;
             items.get(selected).selected(false);
@@ -556,14 +560,14 @@ public final class JustUI implements Presentations {
             return this;
         }
 
-        public expressiveNavigation onSelect(IntConsumer action) {
+        public tabs onSelect(IntConsumer action) {
             listener = action;
 
             return this;
         }
 
         @Override
-        protected expressiveNavigation self() {
+        protected tabs self() {
             return this;
         }
     }

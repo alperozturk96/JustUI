@@ -37,7 +37,7 @@ final class Wheels {
                 day.setMaxValue(YearMonth.of(year.getValue(), month.getValue()).lengthOfMonth());
         year.setOnValueChangedListener(updateDays);
         month.setOnValueChangedListener(updateDays);
-        final var row = ui.horizontalLayout().centerContent();
+        final var row = JustUI.horizontal().centerContent();
         for (char part : DateFormat.getDateFormatOrder(context)) {
             row.add(switch (part) {
                 case 'y' -> year;
@@ -56,7 +56,7 @@ final class Wheels {
         final var hours = fullDay ? wheel(context, 0, 23, hour)
                 : wheel(context, 1, HALF_DAY, (hour + HALF_DAY - 1) % HALF_DAY + 1);
         final var minutes = wheel(context, 0, 59, initial.getMinute());
-        final var row = ui.horizontalLayout().centerContent().add(hours).add(minutes);
+        final var row = JustUI.horizontal().centerContent().add(hours).add(minutes);
         final var period = wheel(context, 0, 1, hour / HALF_DAY);
         if (!fullDay) {
             period.setDisplayedValues(DateFormatSymbols.getInstance(locale(context)).getAmPmStrings());
@@ -84,13 +84,13 @@ final class Wheels {
         return wheel;
     }
 
-    private static <T> Dialog show(Presentations ui, CharSequence title, JustUI.horizontalLayout row,
+    private static <T> Dialog show(Presentations ui, CharSequence title, JustUI.horizontal row,
                                    Supplier<T> selection, Consumer<T> pick) {
         final var scroll = new HorizontalScrollView(ui.context());
         scroll.setFillViewport(true);
         scroll.addView(ui.build(row));
-        final var confirm = ui.expressiveButton(android.R.string.ok);
-        final var sheet = ui.bottomSheet(title, ui.verticalLayout().add(scroll).add(confirm));
+        final var confirm = JustUI.button(android.R.string.ok);
+        final var sheet = ui.bottomSheet(title, JustUI.vertical().add(scroll).add(confirm));
         confirm.onClick(() -> {
             scroll.clearFocus();
             final var value = selection.get();

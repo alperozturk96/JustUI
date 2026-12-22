@@ -24,16 +24,16 @@ import java.util.function.IntConsumer;
 import static com.alperozturk.justui.Units.dp;
 import static com.alperozturk.justui.Units.sp;
 
-public interface Presentations extends Components {
-    enum TimeFormat { SYSTEM, HOUR_12, HOUR_24 }
+public abstract class Presentations extends Components {
+    public enum TimeFormat { SYSTEM, HOUR_12, HOUR_24 }
 
-    Context context();
+    public abstract Context context();
 
-    default Dialog bottomSheet(CharSequence title, Element<?, ?> content) {
+    public Dialog bottomSheet(CharSequence title, Element<?, ?> content) {
         final var dialog = new Dialog(context());
         dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
-        final var body = verticalLayout(dp(16), text(title, sp(22)).bold(), content).padding(dp(24));
-        dialog.setContentView(build(scrollView(body)));
+        final var body = vertical(dp(16), text(title, sp(22)).bold(), content).padding(dp(24));
+        dialog.setContentView(build(scroll(body)));
         dialog.setCanceledOnTouchOutside(true);
         final var window = dialog.getWindow();
         window.setGravity(Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
@@ -44,21 +44,21 @@ public interface Presentations extends Components {
         return dialog;
     }
 
-    default Dialog dialog(CharSequence title, Element<?, ?> body) {
+    public Dialog dialog(CharSequence title, Element<?, ?> body) {
         return new AlertDialog.Builder(context()).setTitle(title).setView(build(body)).show();
     }
 
-    default Dialog confirm(CharSequence title, CharSequence message, Runnable accept) {
+    public Dialog confirm(CharSequence title, CharSequence message, Runnable accept) {
         return confirm(title, message, context().getText(android.R.string.ok), accept);
     }
 
-    default Dialog confirm(CharSequence title, CharSequence message, CharSequence action, Runnable accept) {
+    public Dialog confirm(CharSequence title, CharSequence message, CharSequence action, Runnable accept) {
         return new AlertDialog.Builder(context()).setTitle(title).setMessage(message)
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(action, (_, _) -> accept.run()).show();
     }
 
-    default Dialog choiceSheet(CharSequence title, List<? extends CharSequence> options, int selected, IntConsumer pick) {
+    public Dialog choiceSheet(CharSequence title, List<? extends CharSequence> options, int selected, IntConsumer pick) {
         final var dialog = new AlertDialog.Builder(context()).setTitle(title)
                 .setSingleChoiceItems(options.toArray(new CharSequence[0]), selected, (sheet, index) -> {
                     sheet.dismiss();
@@ -71,7 +71,7 @@ public interface Presentations extends Components {
         return dialog;
     }
 
-    default Dialog datePicker(LocalDate initial, Consumer<LocalDate> pick) {
+    public Dialog datePicker(LocalDate initial, Consumer<LocalDate> pick) {
         final var dialog = new DatePickerDialog(context(), (_, year, month, day) ->
                 pick.accept(LocalDate.of(year, month + 1, day)),
                 initial.getYear(), initial.getMonthValue() - 1, initial.getDayOfMonth());
@@ -80,11 +80,11 @@ public interface Presentations extends Components {
         return dialog;
     }
 
-    default Dialog dateWheels(CharSequence title, LocalDate initial, Consumer<LocalDate> pick) {
+    public Dialog dateWheels(CharSequence title, LocalDate initial, Consumer<LocalDate> pick) {
         return Wheels.date(this, title, initial, pick);
     }
 
-    default Dialog timeWheels(CharSequence title, LocalTime initial, TimeFormat format, Consumer<LocalTime> pick) {
+    public Dialog timeWheels(CharSequence title, LocalTime initial, TimeFormat format, Consumer<LocalTime> pick) {
         return Wheels.time(this, title, initial, fullDay(format), pick);
     }
 
@@ -96,11 +96,11 @@ public interface Presentations extends Components {
         };
     }
 
-    default Dialog timePicker(LocalTime initial, Consumer<LocalTime> pick) {
+    public Dialog timePicker(LocalTime initial, Consumer<LocalTime> pick) {
         return timePicker(initial, TimeFormat.SYSTEM, pick);
     }
 
-    default Dialog timePicker(LocalTime initial, TimeFormat format, Consumer<LocalTime> pick) {
+    public Dialog timePicker(LocalTime initial, TimeFormat format, Consumer<LocalTime> pick) {
         final var dialog = new TimePickerDialog(context(), (_, hour, minute) ->
                 pick.accept(initial.withHour(hour).withMinute(minute)),
                 initial.getHour(), initial.getMinute(), fullDay(format));
