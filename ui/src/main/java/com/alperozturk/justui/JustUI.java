@@ -25,9 +25,6 @@ import android.widget.SeekBar;
 import android.widget.Switch;
 import android.widget.TextView;
 
-import com.alperozturk.justui.Units.Dp;
-import com.alperozturk.justui.Units.Sp;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -91,7 +88,7 @@ public final class JustUI extends Presentations {
             addAll(children);
         }
 
-        public vertical(Dp gap, Element<?, ?>... children) {
+        public vertical(int gap, Element<?, ?>... children) {
             this();
             spacing(gap);
 
@@ -115,7 +112,7 @@ public final class JustUI extends Presentations {
             addAll(children);
         }
 
-        public horizontal(Dp gap, Element<?, ?>... children) {
+        public horizontal(int gap, Element<?, ?>... children) {
             this();
             spacing(gap);
 
@@ -158,7 +155,7 @@ public final class JustUI extends Presentations {
             text(resource);
         }
 
-        public text(CharSequence label, Sp size) {
+        public text(CharSequence label, int size) {
             this(label);
 
             textSize(size);

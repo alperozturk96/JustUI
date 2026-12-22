@@ -9,9 +9,9 @@ final var ui = new JustUI(this);
 
 ui.add(
     ui.vertical(
-        ui.text("Welcome").textSize(ui.sp(24)).bold(),
+        ui.text("Welcome").textSize(24).bold(),
         ui.button("OK", this::finish)
-    ).spacing(ui.dp(12)).padding(ui.dp(16))
+    ).spacing(12).padding(16)
 );
 ```
 
@@ -71,13 +71,13 @@ public final class MainActivity extends Activity {
         final var ui = new JustUI(this);
         final var enabled = new State<>(true);
         final var layout = ui.vertical();
-        layout.padding(ui.dp(16));
-        layout.spacing(ui.dp(12));
+        layout.padding(16);
+        layout.spacing(12);
 
         final var button = ui.button("OK");
-        button.width(ui.dp(100));
-        button.height(ui.dp(50));
-        button.textSize(ui.sp(16));
+        button.width(100);
+        button.height(50);
+        button.textSize(16);
         button.onClick(this::finish);
         button.bind(enabled, (item, value) -> item.enabled(value));
 
@@ -89,7 +89,9 @@ public final class MainActivity extends Activity {
 }
 ```
 
-Use `ui.dp()` for layout dimensions and `ui.sp()` for text sizes. Update `State` on the main thread. A bound view receives the current value when attached and stops observing when detached.
+Pass plain integers for all sizes. JustUI treats layout dimensions, spacing, padding, margins, and corner radii as dp. Text sizes use sp and follow the device’s font settings.
+
+Update `State` on the main thread. A bound view receives the current value when attached and stops observing when detached.
 
 ## Layouts and modifiers
 
@@ -108,12 +110,12 @@ Use `ui.dp()` for layout dimensions and `ui.sp()` for text sizes. Update `State`
 To reuse sizing across buttons, import `com.alperozturk.justui.Modifier` and `com.alperozturk.justui.Element`. The two buttons below share the available width.
 
 ```java
-final Modifier<Element<?, ?>> action = item -> item.fillWidth().minHeight(ui.dp(48));
+final Modifier<Element<?, ?>> action = item -> item.fillWidth().minHeight(48);
 
 final var actions = ui.horizontal(
     ui.button("Reset", () -> enabled.set(false)).modifier(action),
     ui.button("Enable", () -> enabled.set(true)).modifier(action)
-).spacing(ui.dp(8));
+).spacing(8);
 
 layout.add(actions);
 ```

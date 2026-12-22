@@ -16,6 +16,7 @@ import android.view.ViewPropertyAnimator;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 
+import com.alperozturk.justui.Placement.Insets;
 import com.alperozturk.justui.Units.Dp;
 import com.alperozturk.justui.Units.Sp;
 
@@ -107,28 +108,33 @@ public abstract class Element<V extends View, S extends Element<V, S>> {
         return self();
     }
 
-    public final S width(Dp width) {
-        return layout(view -> view.width(width.value()));
+    private S dimension(int value, BiConsumer<Placement, Dp> apply) {
+        final var size = new Dp(value);
+
+        return layout(item -> apply.accept(item, size));
     }
 
-    public final S height(Dp height) {
-        return layout(view -> view.height(height.value()));
+    public final S width(int width) {
+        return dimension(width, Placement::width);
     }
 
-    public final S frame(Dp width, Dp height) {
-        return layout(view -> view.frame(width.value(), height.value()));
+    public final S height(int height) {
+        return dimension(height, Placement::height);
     }
 
-    public final S minHeight(Dp size) {
-        return layout(view -> view.minHeight(size.value()));
+    public final S frame(int width, int height) {
+        final var frameWidth = new Dp(width);
+        final var frameHeight = new Dp(height);
+
+        return layout(item -> item.frame(frameWidth, frameHeight));
     }
 
-    public final S minWidth(Dp size) {
-        return layout(item -> {
-            final var view = item.view();
+    public final S minHeight(int size) {
+        return dimension(size, Placement::minHeight);
+    }
 
-            view.setMinimumWidth(Placement.pixels(view.getContext(), size.value()));
-        });
+    public final S minWidth(int size) {
+        return dimension(size, Placement::minWidth);
     }
 
     public final S fillWidth() {
@@ -147,27 +153,30 @@ public abstract class Element<V extends View, S extends Element<V, S>> {
         return layout(item -> item.wrapContent());
     }
 
-    public final S padding(Dp all) {
+    public final S padding(int all) {
         return padding(all, all);
     }
 
-    public final S padding(Dp horizontal, Dp vertical) {
+    public final S padding(int horizontal, int vertical) {
         return padding(horizontal, vertical, horizontal, vertical);
     }
 
-    public final S padding(Dp start, Dp top, Dp end, Dp bottom) {
-        return layout(item -> item.padding(start.value(), top.value(), end.value(), bottom.value()));
+    public final S padding(int start, int top, int end, int bottom) {
+        final var insets = new Insets(start, top, end, bottom);
+
+        return layout(item -> item.padding(insets));
     }
 
-    public final S addPadding(Dp all) {
+    public final S addPadding(int all) {
         return addPadding(all, all);
     }
 
-    public final S addPadding(Dp horizontal, Dp vertical) {
+    public final S addPadding(int horizontal, int vertical) {
         return addPadding(horizontal, vertical, horizontal, vertical);
     }
 
-    public final S addPadding(Dp start, Dp top, Dp end, Dp bottom) {
+    public final S addPadding(int start, int top, int end, int bottom) {
+        final var insets = new Insets(start, top, end, bottom);
         if (outer.attached == null) {
             layers.add(outer);
             outer = new Layer();
@@ -195,35 +204,37 @@ public abstract class Element<V extends View, S extends Element<V, S>> {
             outer.attach(parent, wrapper, index);
         }
 
-        return padding(start, top, end, bottom);
+        return layout(item -> item.padding(insets));
     }
 
-    public final S margin(Dp all) {
-        return layout(item -> item.margin(all.value()));
+    public final S margin(int all) {
+        return margin(all, all);
     }
 
-    public final S margin(Dp horizontal, Dp vertical) {
-        return layout(item -> item.margin(horizontal.value(), vertical.value()));
+    public final S margin(int horizontal, int vertical) {
+        return margin(horizontal, vertical, horizontal, vertical);
     }
 
-    public final S margin(Dp start, Dp top, Dp end, Dp bottom) {
-        return layout(item -> item.margin(start.value(), top.value(), end.value(), bottom.value()));
+    public final S margin(int start, int top, int end, int bottom) {
+        final var insets = new Insets(start, top, end, bottom);
+
+        return layout(item -> item.margin(insets));
     }
 
-    public final S marginTop(Dp value) {
-        return layout(item -> item.marginTop(value.value()));
+    public final S marginTop(int value) {
+        return dimension(value, Placement::marginTop);
     }
 
-    public final S marginBottom(Dp value) {
-        return layout(item -> item.marginBottom(value.value()));
+    public final S marginBottom(int value) {
+        return dimension(value, Placement::marginBottom);
     }
 
-    public final S marginStart(Dp value) {
-        return layout(item -> item.marginStart(value.value()));
+    public final S marginStart(int value) {
+        return dimension(value, Placement::marginStart);
     }
 
-    public final S marginEnd(Dp value) {
-        return layout(item -> item.marginEnd(value.value()));
+    public final S marginEnd(int value) {
+        return dimension(value, Placement::marginEnd);
     }
 
     public final S align(int gravity) {
@@ -250,25 +261,28 @@ public abstract class Element<V extends View, S extends Element<V, S>> {
         return layout(item -> item.tint(argb));
     }
 
-    public final S cornerRadius(Dp radius) {
-        return layout(item -> item.cornerRadius(radius.value()));
+    public final S cornerRadius(int radius) {
+        return dimension(radius, Placement::cornerRadius);
     }
 
-    public final S border(int colorResource, Dp width, Dp radius) {
+    public final S border(int colorResource, int width, int radius) {
+        final var stroke = new Dp(width);
+        final var corner = new Dp(radius);
+
         return layout(item -> {
             final var view = item.view();
             final var context = view.getContext();
             final var border = new GradientDrawable();
             border.setColor(Color.TRANSPARENT);
-            border.setCornerRadius(Placement.pixels(context, radius.value()));
-            border.setStroke(Placement.pixels(context, width.value()), context.getColor(colorResource));
+            border.setCornerRadius(corner.pixels(context));
+            border.setStroke(stroke.pixels(context), context.getColor(colorResource));
 
             view.setForeground(border);
         });
     }
 
-    public final S elevation(Dp elevation) {
-        return layout(item -> item.view().setElevation(Placement.pixels(item.view().getContext(), elevation.value())));
+    public final S elevation(int elevation) {
+        return dimension(elevation, Placement::elevation);
     }
 
     public final S opacity(float opacity) {

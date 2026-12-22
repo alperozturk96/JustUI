@@ -6,26 +6,34 @@
 
 package com.alperozturk.justui;
 
-public final class Units {
+import android.content.Context;
+import android.util.TypedValue;
+import android.widget.TextView;
+
+final class Units {
     private Units() {}
 
-    public record Dp(int value) {
-        public Dp {
+    record Dp(int value) {
+        Dp {
             if (value < 0) throw new IllegalArgumentException("Expected a nonnegative dp value");
         }
-    }
 
-    public record Sp(float value) {
-        public Sp {
-            if (!Float.isFinite(value) || value <= 0) throw new IllegalArgumentException("Expected a positive sp value");
+        int pixels(Context context) {
+            return pixels(context, value);
+        }
+
+        static int pixels(Context context, int distance) {
+            return Math.round(context.getResources().getDisplayMetrics().density * distance);
         }
     }
 
-    public static Dp dp(int value) {
-        return new Dp(value);
-    }
+    record Sp(int value) {
+        Sp {
+            if (value <= 0) throw new IllegalArgumentException("Expected a positive sp value");
+        }
 
-    public static Sp sp(float value) {
-        return new Sp(value);
+        void applyTo(TextView view) {
+            view.setTextSize(TypedValue.COMPLEX_UNIT_SP, value);
+        }
     }
 }

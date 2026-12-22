@@ -45,9 +45,10 @@ public abstract class Group<V extends ViewGroup, S extends Group<V, S>> extends 
         return self();
     }
 
-    public final S textSize(Sp size) {
+    public final S textSize(int size) {
+        final var textSize = new Sp(size);
         customSize = true;
-        applySize(size);
+        applySize(textSize);
 
         return self();
     }

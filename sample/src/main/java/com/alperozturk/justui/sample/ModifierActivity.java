@@ -34,35 +34,35 @@ public final class ModifierActivity extends Activity {
 
         final var ui = new JustUI(this);
         final var layout = ui.vertical();
-        layout.addPadding(ui.dp(16));
+        layout.addPadding(16);
         layout.fillWidth();
-        layout.spacing(ui.dp(12));
+        layout.spacing(12);
         layout.alignment(Gravity.CENTER_HORIZONTAL);
-        layout.textSize(ui.sp(16));
+        layout.textSize(16);
 
-        layout.add(ui.text("JustUI", ui.sp(28)).bold().centerText());
+        layout.add(ui.text("JustUI", 28).bold().centerText());
         layout.add(ui.text("Button modifiers").centerText());
 
         final var button = ui.button("OK");
-        button.width(ui.dp(100));
-        button.height(ui.dp(50));
-        button.textSize(ui.sp(16));
+        button.width(100);
+        button.height(50);
+        button.textSize(16);
         button.onClick(this::increment);
         button.bind(enabled, (item, value) -> item.enabled(value));
-        button.bind(width, (item, value) -> item.width(ui.dp(value)));
+        button.bind(width, (item, value) -> item.width(value));
         layout.add(button);
 
-        final Modifier<Element<?, ?>> action = item -> item.fillWidth().minHeight(ui.dp(48));
-        final var counter = ui.text("").bold().textSize(ui.sp(22)).centerText()
+        final Modifier<Element<?, ?>> action = item -> item.fillWidth().minHeight(48);
+        final var counter = ui.text("").bold().textSize(22).centerText()
                 .bind(count, (text, value) -> text.text("Count  " + value));
         layout.add(counter);
         layout.add(ui.horizontal(
                 ui.button("Reset", ButtonStyle.TONAL, () -> count.set(0)).modifier(action),
                 ui.button("Add", this::increment).modifier(action)
-        ).spacing(ui.dp(8)));
+        ).spacing(8));
 
-        final var controls = ui.vertical(ui.dp(8)).addPadding(ui.dp(16))
-                .backgroundColor(0xfff3edf7).cornerRadius(ui.dp(20)).marginTop(ui.dp(12));
+        final var controls = ui.vertical(8).addPadding(16)
+                .backgroundColor(0xfff3edf7).cornerRadius(20).marginTop(12);
         controls.add(ui.toggle("Enable OK", enabled));
         controls.add(ui.text().bind(width, (label, value) -> label.text("Width  " + value + " dp")));
         controls.add(ui.slider(MIN_WIDTH, MAX_WIDTH, width.get())

@@ -20,6 +20,8 @@ import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
+import com.alperozturk.justui.Units.Sp;
+
 import static com.alperozturk.justui.Placement.pixels;
 
 final class Theme {
@@ -59,7 +61,7 @@ final class Theme {
         view.setText(label);
         view.setAllCaps(false);
         view.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        view.setTextSize(style == ButtonStyle.ROW ? 16 : 14);
+        new Sp(style == ButtonStyle.ROW ? 16 : 14).applyTo(view);
         style(view, style);
         int horizontal = pixels(context, 18);
         int vertical = pixels(context, 10);
@@ -139,7 +141,7 @@ final class Theme {
         view.setBackground(background);
         view.setTextColor(palette.onSurface);
         view.setHintTextColor(palette.outline);
-        view.setTextSize(16);
+        new Sp(16).applyTo(view);
         view.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
         view.setMinHeight(pixels(context, FIELD));
         int horizontal = pixels(context, CORNER);

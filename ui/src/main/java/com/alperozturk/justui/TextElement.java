@@ -9,7 +9,6 @@ package com.alperozturk.justui;
 import android.content.Context;
 import android.graphics.Typeface;
 import android.text.TextUtils;
-import android.util.TypedValue;
 import android.view.Gravity;
 import android.widget.TextView;
 
@@ -33,10 +32,11 @@ public abstract class TextElement<V extends TextView, S extends TextElement<V, S
         return configure(view -> view.setText(resource));
     }
 
-    public final S textSize(Sp size) {
+    public final S textSize(int size) {
+        final var fontSize = new Sp(size);
         customSize = true;
 
-        return configure(view -> view.setTextSize(TypedValue.COMPLEX_UNIT_SP, size.value()));
+        return configure(fontSize::applyTo);
     }
 
     public final S textColor(int colorResource) {
@@ -47,7 +47,7 @@ public abstract class TextElement<V extends TextView, S extends TextElement<V, S
 
     @Override
     void inheritSize(Sp size) {
-        if (!customSize) configure(view -> view.setTextSize(TypedValue.COMPLEX_UNIT_SP, size.value()));
+        if (!customSize) configure(size::applyTo);
     }
 
     @Override

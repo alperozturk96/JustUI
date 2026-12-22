@@ -26,6 +26,12 @@ import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
 import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 
 final class Placement {
+    record Insets(Dp start, Dp top, Dp end, Dp bottom) {
+        Insets(int start, int top, int end, int bottom) {
+            this(new Dp(start), new Dp(top), new Dp(end), new Dp(bottom));
+        }
+    }
+
     private final View view;
     private final boolean horizontal;
     private final boolean vertical;
@@ -45,12 +51,12 @@ final class Placement {
         return view;
     }
 
-    static int pixels(Context context, int dp) {
-        return Math.round(context.getResources().getDisplayMetrics().density * dp);
+    static int pixels(Context context, int distance) {
+        return Dp.pixels(context, distance);
     }
 
-    private int px(int dp) {
-        return pixels(view.getContext(), dp);
+    private int px(Dp size) {
+        return size.pixels(view.getContext());
     }
 
     private MarginLayoutParams params() {
@@ -75,21 +81,30 @@ final class Placement {
         view.setLayoutParams(params);
     }
 
-    void width(int dp) {
-        size(px(dp), null);
+    void width(Dp size) {
+        size(px(size), null);
     }
 
-    void height(int dp) {
-        size(null, px(dp));
+    void height(Dp size) {
+        size(null, px(size));
     }
 
-    void frame(int width, int height) {
+    void frame(Dp width, Dp height) {
         size(px(width), px(height));
     }
 
-    void minHeight(int dp) {
-        if (view instanceof TextView text) text.setMinHeight(px(dp));
-        else view.setMinimumHeight(px(dp));
+    void minHeight(Dp size) {
+        if (view instanceof TextView text) text.setMinHeight(px(size));
+        else view.setMinimumHeight(px(size));
+    }
+
+    void minWidth(Dp width) {
+        if (view instanceof TextView text) text.setMinWidth(px(width));
+        else view.setMinimumWidth(px(width));
+    }
+
+    void elevation(Dp elevation) {
+        view.setElevation(px(elevation));
     }
 
     void fillWidth() {
@@ -108,47 +123,39 @@ final class Placement {
         size(WRAP_CONTENT, WRAP_CONTENT);
     }
 
-    void padding(int start, int top, int end, int bottom) {
-        view.setPaddingRelative(px(start), px(top), px(end), px(bottom));
+    void padding(Insets insets) {
+        view.setPaddingRelative(px(insets.start()), px(insets.top()), px(insets.end()), px(insets.bottom()));
     }
 
-    void margin(int all) {
-        margin(all, all);
-    }
-
-    void margin(int horizontal, int vertical) {
-        margin(horizontal, vertical, horizontal, vertical);
-    }
-
-    void margin(int start, int top, int end, int bottom) {
+    void margin(Insets insets) {
         final var params = params();
-        params.setMarginStart(px(start));
-        params.topMargin = px(top);
-        params.setMarginEnd(px(end));
-        params.bottomMargin = px(bottom);
+        params.setMarginStart(px(insets.start()));
+        params.topMargin = px(insets.top());
+        params.setMarginEnd(px(insets.end()));
+        params.bottomMargin = px(insets.bottom());
 
         view.setLayoutParams(params);
     }
 
-    void marginStart(int start) {
+    void marginStart(Dp start) {
         params().setMarginStart(px(start));
 
         view.setLayoutParams(params());
     }
 
-    void marginTop(int top) {
+    void marginTop(Dp top) {
         params().topMargin = px(top);
 
         view.setLayoutParams(params());
     }
 
-    void marginEnd(int end) {
+    void marginEnd(Dp end) {
         params().setMarginEnd(px(end));
 
         view.setLayoutParams(params());
     }
 
-    void marginBottom(int bottom) {
+    void marginBottom(Dp bottom) {
         params().bottomMargin = px(bottom);
 
         view.setLayoutParams(params());
@@ -171,8 +178,8 @@ final class Placement {
         else view.setBackgroundTintList(ColorStateList.valueOf(argb));
     }
 
-    void cornerRadius(int dp) {
-        int radius = px(dp);
+    void cornerRadius(Dp size) {
+        int radius = px(size);
         view.setOutlineProvider(new ViewOutlineProvider() {
             @Override
             public void getOutline(View view, Outline outline) {
@@ -193,8 +200,8 @@ final class Placement {
         view.setVisibility(visible ? View.VISIBLE : View.GONE);
     }
 
-    static void spacing(LinearLayout layout, int dp) {
-        int gap = pixels(layout.getContext(), dp);
+    static void spacing(LinearLayout layout, Dp distance) {
+        int gap = distance.pixels(layout.getContext());
         final var divider = new GradientDrawable();
         divider.setColor(Color.TRANSPARENT);
         divider.setSize(gap, gap);
@@ -206,7 +213,7 @@ final class Placement {
     static void spacer(LinearLayout layout, Dp size) {
         final var context = layout.getContext();
         boolean horizontal = layout.getOrientation() == LinearLayout.HORIZONTAL;
-        int length = size == null ? 0 : pixels(context, size.value());
+        int length = size == null ? 0 : size.pixels(context);
 
         layout.addView(new Space(context), new LinearLayout.LayoutParams(
                 horizontal ? length : 0, horizontal ? 0 : length, size == null ? 1 : 0));

@@ -25,8 +25,10 @@ public abstract class Stack<S extends Stack<S>> extends Group<LinearLayout, S> {
         });
     }
 
-    public final S spacing(Dp gap) {
-        return configure(stack -> Placement.spacing(stack, gap.value()));
+    public final S spacing(int gap) {
+        final var distance = new Dp(gap);
+
+        return configure(stack -> Placement.spacing(stack, distance));
     }
 
     public final S alignment(int gravity) {
@@ -41,7 +43,9 @@ public abstract class Stack<S extends Stack<S>> extends Group<LinearLayout, S> {
         return configure(stack -> Placement.spacer(stack, null));
     }
 
-    public final S spacer(Dp size) {
-        return configure(stack -> Placement.spacer(stack, size));
+    public final S spacer(int size) {
+        final var length = new Dp(size);
+
+        return configure(stack -> Placement.spacer(stack, length));
     }
 }

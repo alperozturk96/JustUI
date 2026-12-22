@@ -29,7 +29,7 @@ public abstract class Presentations extends Components {
     public Dialog bottomSheet(CharSequence title, Element<?, ?> content) {
         final var dialog = new Dialog(context());
         dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
-        final var body = vertical(dp(16), text(title, sp(22)).bold(), content).padding(dp(24));
+        final var body = vertical(16, text(title, 22).bold(), content).padding(24);
         dialog.setContentView(build(scroll(body)));
         dialog.setCanceledOnTouchOutside(true);
         final var window = dialog.getWindow();

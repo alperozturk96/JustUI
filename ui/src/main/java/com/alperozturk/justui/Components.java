@@ -13,22 +13,11 @@ import android.widget.FrameLayout;
 import android.widget.ProgressBar;
 import android.widget.ScrollView;
 
-import com.alperozturk.justui.Units.Dp;
-import com.alperozturk.justui.Units.Sp;
-
 import java.util.List;
 import java.util.function.Function;
 
 public abstract class Components {
     public abstract FrameLayout build(Element<?, ?> element);
-
-    public Dp dp(int value) {
-        return Units.dp(value);
-    }
-
-    public Sp sp(float value) {
-        return Units.sp(value);
-    }
 
     public JustUI.vertical vertical() {
         return new JustUI.vertical();
@@ -38,7 +27,7 @@ public abstract class Components {
         return new JustUI.vertical(children);
     }
 
-    public JustUI.vertical vertical(Dp gap, Element<?, ?>... children) {
+    public JustUI.vertical vertical(int gap, Element<?, ?>... children) {
         return new JustUI.vertical(gap, children);
     }
 
@@ -50,7 +39,7 @@ public abstract class Components {
         return new JustUI.horizontal(children);
     }
 
-    public JustUI.horizontal horizontal(Dp gap, Element<?, ?>... children) {
+    public JustUI.horizontal horizontal(int gap, Element<?, ?>... children) {
         return new JustUI.horizontal(gap, children);
     }
 
@@ -70,7 +59,7 @@ public abstract class Components {
         return new JustUI.text(resource);
     }
 
-    public JustUI.text text(CharSequence label, Sp size) {
+    public JustUI.text text(CharSequence label, int size) {
         return new JustUI.text(label, size);
     }
 
@@ -221,7 +210,7 @@ public abstract class Components {
         });
     }
 
-    public JustUI.image image(int drawable, Dp width, Dp height) {
+    public JustUI.image image(int drawable, int width, int height) {
         return image(drawable).frame(width, height);
     }
 
@@ -230,16 +219,16 @@ public abstract class Components {
     }
 
     public JustUI.horizontal appBar(Element<?, ?> leading, CharSequence title) {
-        final var bar = horizontal().spacing(dp(8)).minHeight(dp(64)).padding(dp(12), dp(4));
+        final var bar = horizontal().spacing(8).minHeight(64).padding(12, 4);
         if (leading != null) bar.add(leading);
 
-        return bar.add(text(title, sp(22)).fillWidth().lineLimit(1));
+        return bar.add(text(title, 22).fillWidth().lineLimit(1));
     }
 
     public JustUI.vertical emptyState(int icon, CharSequence title, CharSequence message) {
-        return vertical(dp(12),
-                image(icon).frame(dp(72), dp(72)).accessibilityHidden(true),
-                text(title, sp(22)).bold().centerText(),
-                text(message, sp(14)).centerText()).alignment(Gravity.CENTER).padding(dp(24));
+        return vertical(12,
+                image(icon).frame(72, 72).accessibilityHidden(true),
+                text(title, 22).bold().centerText(),
+                text(message, 14).centerText()).alignment(Gravity.CENTER).padding(24);
     }
 }
