@@ -21,9 +21,6 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.IntConsumer;
 
-import static com.alperozturk.justui.Units.dp;
-import static com.alperozturk.justui.Units.sp;
-
 public abstract class Presentations extends Components {
     public enum TimeFormat { SYSTEM, HOUR_12, HOUR_24 }
 

@@ -19,193 +19,198 @@ import com.alperozturk.justui.Units.Sp;
 import java.util.List;
 import java.util.function.Function;
 
-import static com.alperozturk.justui.Units.dp;
-import static com.alperozturk.justui.Units.sp;
-
 public abstract class Components {
     public abstract FrameLayout build(Element<?, ?> element);
 
-    public static JustUI.vertical vertical() {
+    public Dp dp(int value) {
+        return Units.dp(value);
+    }
+
+    public Sp sp(float value) {
+        return Units.sp(value);
+    }
+
+    public JustUI.vertical vertical() {
         return new JustUI.vertical();
     }
 
-    public static JustUI.vertical vertical(Element<?, ?>... children) {
+    public JustUI.vertical vertical(Element<?, ?>... children) {
         return new JustUI.vertical(children);
     }
 
-    public static JustUI.vertical vertical(Dp gap, Element<?, ?>... children) {
+    public JustUI.vertical vertical(Dp gap, Element<?, ?>... children) {
         return new JustUI.vertical(gap, children);
     }
 
-    public static JustUI.horizontal horizontal() {
+    public JustUI.horizontal horizontal() {
         return new JustUI.horizontal();
     }
 
-    public static JustUI.horizontal horizontal(Element<?, ?>... children) {
+    public JustUI.horizontal horizontal(Element<?, ?>... children) {
         return new JustUI.horizontal(children);
     }
 
-    public static JustUI.horizontal horizontal(Dp gap, Element<?, ?>... children) {
+    public JustUI.horizontal horizontal(Dp gap, Element<?, ?>... children) {
         return new JustUI.horizontal(gap, children);
     }
 
-    public static JustUI.overlay overlay(Element<?, ?>... children) {
+    public JustUI.overlay overlay(Element<?, ?>... children) {
         return new JustUI.overlay(children);
     }
 
-    public static JustUI.text text() {
+    public JustUI.text text() {
         return new JustUI.text();
     }
 
-    public static JustUI.text text(CharSequence label) {
+    public JustUI.text text(CharSequence label) {
         return new JustUI.text(label);
     }
 
-    public static JustUI.text text(int resource) {
+    public JustUI.text text(int resource) {
         return new JustUI.text(resource);
     }
 
-    public static JustUI.text text(CharSequence label, Sp size) {
+    public JustUI.text text(CharSequence label, Sp size) {
         return new JustUI.text(label, size);
     }
 
-    public static JustUI.button button() {
+    public JustUI.button button() {
         return new JustUI.button();
     }
 
-    public static JustUI.button button(CharSequence label) {
+    public JustUI.button button(CharSequence label) {
         return new JustUI.button(label);
     }
 
-    public static JustUI.button button(int labelResource) {
+    public JustUI.button button(int labelResource) {
         return new JustUI.button(labelResource);
     }
 
-    public static JustUI.button button(CharSequence label, Runnable action) {
+    public JustUI.button button(CharSequence label, Runnable action) {
         return new JustUI.button(label, action);
     }
 
-    public static JustUI.button button(CharSequence label, ButtonStyle style) {
+    public JustUI.button button(CharSequence label, ButtonStyle style) {
         return new JustUI.button(label, style);
     }
 
-    public static JustUI.button button(CharSequence label, ButtonStyle style, Runnable action) {
+    public JustUI.button button(CharSequence label, ButtonStyle style, Runnable action) {
         return new JustUI.button(label, style, action);
     }
 
-    public static JustUI.button button(int labelResource, ButtonStyle style, Runnable action) {
+    public JustUI.button button(int labelResource, ButtonStyle style, Runnable action) {
         return new JustUI.button(labelResource, style, action);
     }
 
-    public static JustUI.iconButton iconButton(int image, CharSequence label) {
+    public JustUI.iconButton iconButton(int image, CharSequence label) {
         return new JustUI.iconButton(image, label);
     }
 
-    public static JustUI.iconButton iconButton(int image, CharSequence label, ButtonStyle style) {
+    public JustUI.iconButton iconButton(int image, CharSequence label, ButtonStyle style) {
         return new JustUI.iconButton(image, label, style);
     }
 
-    public static JustUI.iconButton iconButton(int image, CharSequence label, ButtonStyle style, Runnable action) {
+    public JustUI.iconButton iconButton(int image, CharSequence label, ButtonStyle style, Runnable action) {
         return new JustUI.iconButton(image, label, style, action);
     }
 
-    public static JustUI.textField textField() {
+    public JustUI.textField textField() {
         return new JustUI.textField();
     }
 
-    public static JustUI.textField textField(CharSequence hint) {
+    public JustUI.textField textField(CharSequence hint) {
         return new JustUI.textField(hint);
     }
 
-    public static JustUI.textField textField(CharSequence hint, int limit) {
+    public JustUI.textField textField(CharSequence hint, int limit) {
         return new JustUI.textField(hint, limit);
     }
 
-    public static JustUI.textField textField(CharSequence hint, int limit, boolean multiline) {
+    public JustUI.textField textField(CharSequence hint, int limit, boolean multiline) {
         return new JustUI.textField(hint, limit, multiline);
     }
 
-    public static JustUI.pickerField pickerField(CharSequence value) {
+    public JustUI.pickerField pickerField(CharSequence value) {
         return new JustUI.pickerField(value);
     }
 
-    public static JustUI.pickerField pickerField(CharSequence value, int icon) {
+    public JustUI.pickerField pickerField(CharSequence value, int icon) {
         return new JustUI.pickerField(value, icon);
     }
 
-    public static JustUI.pickerField pickerField(CharSequence value, int icon, Runnable action) {
+    public JustUI.pickerField pickerField(CharSequence value, int icon, Runnable action) {
         return new JustUI.pickerField(value, icon, action);
     }
 
-    public static JustUI.toggle toggle() {
+    public JustUI.toggle toggle() {
         return new JustUI.toggle();
     }
 
-    public static JustUI.toggle toggle(CharSequence title) {
+    public JustUI.toggle toggle(CharSequence title) {
         return new JustUI.toggle(title);
     }
 
-    public static JustUI.toggle toggle(CharSequence title, boolean initial) {
+    public JustUI.toggle toggle(CharSequence title, boolean initial) {
         return new JustUI.toggle(title, initial);
     }
 
-    public static JustUI.toggle toggle(CharSequence title, State<Boolean> state) {
+    public JustUI.toggle toggle(CharSequence title, State<Boolean> state) {
         return new JustUI.toggle(title, state);
     }
 
-    public static JustUI.image image(int drawable) {
+    public JustUI.image image(int drawable) {
         return new JustUI.image(drawable);
     }
 
-    public static JustUI.image image(int drawable, CharSequence description) {
+    public JustUI.image image(int drawable, CharSequence description) {
         return new JustUI.image(drawable, description);
     }
 
-    public static JustUI.slider slider() {
+    public JustUI.slider slider() {
         return new JustUI.slider();
     }
 
-    public static JustUI.slider slider(int minimum, int maximum, int value) {
+    public JustUI.slider slider(int minimum, int maximum, int value) {
         return new JustUI.slider(minimum, maximum, value);
     }
 
-    public static JustUI.suggestions suggestions() {
+    public JustUI.suggestions suggestions() {
         return new JustUI.suggestions();
     }
 
-    public static JustUI.suggestions suggestions(List<String> items) {
+    public JustUI.suggestions suggestions(List<String> items) {
         return new JustUI.suggestions(items);
     }
 
-    public static JustUI.progress progress() {
+    public JustUI.progress progress() {
         return new JustUI.progress();
     }
 
-    public static JustUI.progress progress(float progress) {
+    public JustUI.progress progress(float progress) {
         return new JustUI.progress(progress);
     }
 
-    public static JustUI.tabs tabs(CharSequence... labels) {
+    public JustUI.tabs tabs(CharSequence... labels) {
         return new JustUI.tabs(labels);
     }
 
-    public static <V extends View> JustUI.custom<V> wrap(V view) {
+    public <V extends View> JustUI.custom<V> wrap(V view) {
         return new JustUI.custom<>(view);
     }
 
-    public static <V extends View> JustUI.custom<V> custom(Function<Context, V> factory) {
+    public <V extends View> JustUI.custom<V> custom(Function<Context, V> factory) {
         return new JustUI.custom<>(factory);
     }
 
-    public static JustUI.custom<ProgressBar> loading() {
+    public JustUI.custom<ProgressBar> loading() {
         return new JustUI.custom<ProgressBar>(ProgressBar::new).wrapContent();
     }
 
-    public static JustUI.custom<RefreshLayout> refresh(Element<?, ?> content, Runnable refresh) {
+    public JustUI.custom<RefreshLayout> refresh(Element<?, ?> content, Runnable refresh) {
         return new JustUI.custom<RefreshLayout>(context -> new RefreshLayout(context, JustUI.build(context, content), refresh));
     }
 
-    public static JustUI.custom<ScrollView> scroll(Element<?, ?> content) {
+    public JustUI.custom<ScrollView> scroll(Element<?, ?> content) {
         return new JustUI.custom<ScrollView>(context -> {
             final var scroll = new ScrollView(context);
             scroll.setFillViewport(true);
@@ -216,22 +221,22 @@ public abstract class Components {
         });
     }
 
-    public static JustUI.image image(int drawable, Dp width, Dp height) {
+    public JustUI.image image(int drawable, Dp width, Dp height) {
         return image(drawable).frame(width, height);
     }
 
-    public static JustUI.horizontal appBar(CharSequence title) {
+    public JustUI.horizontal appBar(CharSequence title) {
         return appBar(null, title);
     }
 
-    public static JustUI.horizontal appBar(Element<?, ?> leading, CharSequence title) {
+    public JustUI.horizontal appBar(Element<?, ?> leading, CharSequence title) {
         final var bar = horizontal().spacing(dp(8)).minHeight(dp(64)).padding(dp(12), dp(4));
         if (leading != null) bar.add(leading);
 
         return bar.add(text(title, sp(22)).fillWidth().lineLimit(1));
     }
 
-    public static JustUI.vertical emptyState(int icon, CharSequence title, CharSequence message) {
+    public JustUI.vertical emptyState(int icon, CharSequence title, CharSequence message) {
         return vertical(dp(12),
                 image(icon).frame(dp(72), dp(72)).accessibilityHidden(true),
                 text(title, sp(22)).bold().centerText(),

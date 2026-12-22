@@ -14,12 +14,10 @@ import com.alperozturk.justui.ButtonStyle;
 import com.alperozturk.justui.Element;
 import com.alperozturk.justui.JustUI;
 import com.alperozturk.justui.Modifier;
+import com.alperozturk.justui.Presentations.TimeFormat;
 import com.alperozturk.justui.State;
 
 import java.time.LocalTime;
-
-import static com.alperozturk.justui.Units.dp;
-import static com.alperozturk.justui.Units.sp;
 
 public final class ModifierActivity extends Activity {
     private static final String COUNT = "count";
@@ -35,49 +33,49 @@ public final class ModifierActivity extends Activity {
         if (saved != null) count.set(saved.getInt(COUNT));
 
         final var ui = new JustUI(this);
-        final var layout = JustUI.vertical();
-        layout.addPadding(dp(16));
+        final var layout = ui.vertical();
+        layout.addPadding(ui.dp(16));
         layout.fillWidth();
-        layout.spacing(dp(12));
+        layout.spacing(ui.dp(12));
         layout.alignment(Gravity.CENTER_HORIZONTAL);
-        layout.textSize(sp(16));
+        layout.textSize(ui.sp(16));
 
-        layout.add(JustUI.text("JustUI", sp(28)).bold().centerText());
-        layout.add(JustUI.text("Button modifiers").centerText());
+        layout.add(ui.text("JustUI", ui.sp(28)).bold().centerText());
+        layout.add(ui.text("Button modifiers").centerText());
 
-        final var button = JustUI.button("OK");
-        button.width(dp(100));
-        button.height(dp(50));
-        button.textSize(sp(16));
+        final var button = ui.button("OK");
+        button.width(ui.dp(100));
+        button.height(ui.dp(50));
+        button.textSize(ui.sp(16));
         button.onClick(this::increment);
         button.bind(enabled, (item, value) -> item.enabled(value));
-        button.bind(width, (item, value) -> item.width(dp(value)));
+        button.bind(width, (item, value) -> item.width(ui.dp(value)));
         layout.add(button);
 
-        final Modifier<Element<?, ?>> action = item -> item.fillWidth().minHeight(dp(48));
-        final var counter = JustUI.text("").bold().textSize(sp(22)).centerText()
+        final Modifier<Element<?, ?>> action = item -> item.fillWidth().minHeight(ui.dp(48));
+        final var counter = ui.text("").bold().textSize(ui.sp(22)).centerText()
                 .bind(count, (text, value) -> text.text("Count  " + value));
         layout.add(counter);
-        layout.add(JustUI.horizontal(
-                JustUI.button("Reset", ButtonStyle.TONAL, () -> count.set(0)).modifier(action),
-                JustUI.button("Add", this::increment).modifier(action)
-        ).spacing(dp(8)));
+        layout.add(ui.horizontal(
+                ui.button("Reset", ButtonStyle.TONAL, () -> count.set(0)).modifier(action),
+                ui.button("Add", this::increment).modifier(action)
+        ).spacing(ui.dp(8)));
 
-        final var controls = JustUI.vertical(dp(8)).addPadding(dp(16))
-                .backgroundColor(0xfff3edf7).cornerRadius(dp(20)).marginTop(dp(12));
-        controls.add(JustUI.toggle("Enable OK", enabled));
-        controls.add(JustUI.text().bind(width, (label, value) -> label.text("Width  " + value + " dp")));
-        controls.add(JustUI.slider(MIN_WIDTH, MAX_WIDTH, width.get())
+        final var controls = ui.vertical(ui.dp(8)).addPadding(ui.dp(16))
+                .backgroundColor(0xfff3edf7).cornerRadius(ui.dp(20)).marginTop(ui.dp(12));
+        controls.add(ui.toggle("Enable OK", enabled));
+        controls.add(ui.text().bind(width, (label, value) -> label.text("Width  " + value + " dp")));
+        controls.add(ui.slider(MIN_WIDTH, MAX_WIDTH, width.get())
                 .accessibilityLabel("Button width").onChange(width::set));
-        controls.add(JustUI.textField("Change the button label", 16)
+        controls.add(ui.textField("Change the button label", 16)
                 .onChange(value -> button.text(value.isEmpty() ? "OK" : value)));
-        final var time = JustUI.pickerField("Choose a time", android.R.drawable.ic_menu_recent_history);
-        time.onClick(() -> ui.timeWheels("Time", LocalTime.now(), JustUI.TimeFormat.HOUR_24,
+        final var time = ui.pickerField("Choose a time", android.R.drawable.ic_menu_recent_history);
+        time.onClick(() -> ui.timeWheels("Time", LocalTime.now(), TimeFormat.HOUR_24,
                 selected -> time.text(selected.withSecond(0).withNano(0).toString())));
         controls.add(time);
         layout.add(controls);
 
-        ui.add(JustUI.scroll(layout).fillSize());
+        ui.add(ui.scroll(layout).fillSize());
     }
 
     private void increment() {
