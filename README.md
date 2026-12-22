@@ -1,81 +1,144 @@
 # JustUI
 
-**JustUI by Alper Öztürk** is a pure Java library for building native Android screens with Material 3 and Material 3 Expressive styling. Create layouts in Java. The library has no third-party runtime dependencies.
+JustUI by Alper Öztürk is a pure Java library for building native Android screens with Material 3 and Material 3 Expressive styling. It has no third-party runtime dependencies.
 
-## Example
-
-This activity displays one time and lets the user edit it with either a clock or scrolling wheels. Both pickers open at the current selection. Confirming a change updates the same heading.
+Pass the activity once. Type `ui.` to discover components, then use the methods on each element to adjust its size, appearance, and behavior.
 
 ```java
-package com.example.justuidemo;
+final var ui = new JustUI(this);
 
-import android.app.Activity;
-import android.os.Bundle;
-import android.widget.TextView;
+ui.add(
+    ui.vertical(
+        ui.text("Welcome").textSize(ui.sp(24)).bold(),
+        ui.button("OK", this::finish)
+    ).spacing(ui.dp(12)).padding(ui.dp(16))
+);
+```
 
-import com.alperozturk.justui.button.ButtonStyle;
-import com.alperozturk.justui.button.ExpressiveButton;
-import com.alperozturk.justui.dialog.PickerSheet;
-import com.alperozturk.justui.layout.UI;
-import com.alperozturk.justui.layout.Views;
+## Setup
 
-import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
+The examples use the **instance API** in the [`ui` module](ui/). The JitPack release `0.1` predates this API. Use the local module while developing or pin a published revision that includes these changes.
 
-import static com.alperozturk.justui.R.color;
+Build with JDK 26 and Android SDK 37. The minimum Android version is 8.0 (API 26).
 
-public final class TimeActivity extends Activity {
-    private static final DateTimeFormatter CLOCK = DateTimeFormatter.ofPattern("HH:mm");
-    private LocalTime time = LocalTime.now();
-    private TextView heading;
+For an app in the same Gradle project, add the module dependency to the app’s `build.gradle`.
 
-    @Override
-    protected void onCreate(Bundle state) {
-        super.onCreate(state);
-        final var ui = new UI(this);
-        final var screen = ui.vertical()
-                .background(color.justui_background)
-                .centerVertically()
-                .padding(24);
+```groovy
+dependencies {
+    implementation project(':ui')
+}
+```
 
-        final var card = screen.vertical()
-                .background(color.justui_surface)
-                .cornerRadius(24)
-                .padding(20)
-                .spacing(16);
+For a separate project, add JitPack to the repositories in `settings.gradle`.
 
-        heading = Views.heading(this, CLOCK.format(time), 32);
-        card.add(heading).wrapContent().centerHorizontally();
-
-        final var actions = card.horizontal().spacing(8).equalWidths();
-        actions.add(new ExpressiveButton(this, "Clock", ButtonStyle.FILLED))
-                .onClick(() -> pick(PickerSheet.Style.STANDARD));
-        actions.add(new ExpressiveButton(this, "Wheels", ButtonStyle.TONAL))
-                .onClick(() -> pick(PickerSheet.Style.WHEELS));
-
-        setContentView(screen);
-    }
-
-    private void pick(PickerSheet.Style style) {
-        PickerSheet.time(this, time, style, PickerSheet.TimeFormat.HOUR_24, selected -> {
-            time = selected;
-            heading.setText(CLOCK.format(time));
-        });
+```groovy
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url = uri('https://jitpack.io')
+            content { includeModule('com.github.alperozturk96', 'JustUI') }
+        }
     }
 }
 ```
-## Layout basics
 
-Calling `ui.vertical()` creates a root layout. Calling `screen.vertical()`, `screen.horizontal()` or `screen.stack()` creates a child and attaches it immediately. Call `add(view)` for a View you created separately. It returns a modifier for that same View.
+In the app’s `build.gradle`, replace `<revision>` with a tag or commit that contains the instance API.
 
-| Goal | Java |
+```groovy
+dependencies {
+    implementation 'com.github.alperozturk96:JustUI:<revision>'
+}
+```
+
+## Build a screen
+
+Create elements one at a time when you need to keep a reference. This activity uses a toggle to enable and disable the button.
+
+```java
+import android.app.Activity;
+import android.os.Bundle;
+
+import com.alperozturk.justui.JustUI;
+import com.alperozturk.justui.State;
+
+public final class MainActivity extends Activity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        final var ui = new JustUI(this);
+        final var enabled = new State<>(true);
+        final var layout = ui.vertical();
+        layout.padding(ui.dp(16));
+        layout.spacing(ui.dp(12));
+
+        final var button = ui.button("OK");
+        button.width(ui.dp(100));
+        button.height(ui.dp(50));
+        button.textSize(ui.sp(16));
+        button.onClick(this::finish);
+        button.bind(enabled, (item, value) -> item.enabled(value));
+
+        layout.add(ui.toggle("Enable OK", enabled));
+        layout.add(button);
+
+        ui.add(layout);
+    }
+}
+```
+
+Use `ui.dp()` for layout dimensions and `ui.sp()` for text sizes. Update `State` on the main thread. A bound view receives the current value when attached and stops observing when detached.
+
+## Layouts and modifiers
+
+| Method | Behavior |
 | --- | --- |
-| Set the gap between children | `card.spacing(12)` |
-| Add inner padding and an outer margin | `card.add(title).padding(12, 8).marginBottom(4)` |
-| Size and center an icon | `card.add(icon).frame(48, 48).center()` |
-| Divide a row equally | `card.horizontal().spacing(8).equalWidths()` |
-| Push later items to the end of a row | `row.spacer()` |
-| Give a View the remaining row width | `row.add(progress).fillWidth()` |
-| Make a vertical screen scroll | `setContentView(screen.scrollable())` |
+| `ui.vertical(...)` | Places children from top to bottom |
+| `ui.horizontal(...)` | Places children side by side |
+| `ui.overlay(...)` | Draws later children over earlier ones |
+| `ui.scroll(content)` | Makes content scroll vertically |
+| `.spacing(gap)` | Sets the space between items in a vertical or horizontal layout |
+| `.padding(inset)` | Sets padding on the current view |
+| `.addPadding(inset)` | Wraps the element in another padded layer |
+| `.frame(width, height)` | Sets both dimensions |
+| `.fillWidth()` | Fills available width or shares remaining space in a horizontal layout |
 
-Layout dimensions use **dp**. Text sizes in `Views.heading` and `Views.text` use **sp**. The two-argument `padding` and `margin` methods take horizontal and vertical values. The four-argument forms take start, top, end and bottom.
+To reuse sizing across buttons, import `com.alperozturk.justui.Modifier` and `com.alperozturk.justui.Element`. The two buttons below share the available width.
+
+```java
+final Modifier<Element<?, ?>> action = item -> item.fillWidth().minHeight(ui.dp(48));
+
+final var actions = ui.horizontal(
+    ui.button("Reset", () -> enabled.set(false)).modifier(action),
+    ui.button("Enable", () -> enabled.set(true)).modifier(action)
+).spacing(ui.dp(8));
+
+layout.add(actions);
+```
+
+## Time pickers
+
+Use `ui.timePicker()` for the system picker or `ui.timeWheels()` for a wheel sheet. Both support `TimeFormat.SYSTEM`, `TimeFormat.HOUR_12`, and `TimeFormat.HOUR_24`.
+
+Import `java.time.LocalTime` and `com.alperozturk.justui.Presentations.TimeFormat` for this example.
+
+```java
+final var time = ui.pickerField("Choose a time");
+time.onClick(() -> ui.timeWheels("Time", LocalTime.now(), TimeFormat.HOUR_24,
+        selected -> time.text(selected.withSecond(0).withNano(0).toString())));
+
+layout.add(time);
+```
+
+## Use existing Android views
+
+- Call `ui.add(layout)` to install the root in an activity.
+- Call `ui.build(layout)` to get a `FrameLayout` for an existing view hierarchy.
+- Use `ui.wrap(view)` to apply modifiers to an unattached Android view.
+- Use `.configure(...)` to configure the native control before or after creation. Call `.view()` only after the element has been built.
+
+Create a new element for each position in a layout. Reuse a modifier when several elements need the same styling.
+
+See [ModifierActivity.java](sample/src/main/java/com/alperozturk/justui/sample/ModifierActivity.java) for a complete example with a slider, editable button label, counter, and 24-hour time picker.
